@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 27 — CustomEvent y la propiedad detail | Café Aroma</title>
+  </head>
+  <body>
+    <section id="tienda"><p id="ultimo">Nada agregado</p></section>
+
+    <script>
+      const tienda = document.getElementById('tienda');
+      const ultimo = document.getElementById('ultimo');
+
+      tienda.addEventListener('producto-agregado', (evento) => {
+        const { nombre, precio } = evento.detail;
+        ultimo.textContent = nombre + ' ($' + precio + ')';
+        console.log('Agregado: ' + nombre + ' a $' + precio);
+      });
+
+      tienda.dispatchEvent(new CustomEvent('producto-agregado', { detail: { nombre: 'Café', precio: 4.5 } }));
+      tienda.dispatchEvent(new CustomEvent('producto-agregado', { detail: { nombre: 'Té', precio: 3.2 } }));
+      console.log('Último: ' + ultimo.textContent);
+    </script>
+  </body>
+</html>

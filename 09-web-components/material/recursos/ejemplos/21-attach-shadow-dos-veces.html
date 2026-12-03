@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 21 — Una sola sombra por elemento | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' });
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      console.log('Sombra creada en el constructor: ' + (t.shadowRoot !== null));
+      console.log('Se puede usar attachShadow en un <div>, <p>, <section>, <article> o <span>, y en una etiqueta con guion.');
+    </script>
+  </body>
+</html>

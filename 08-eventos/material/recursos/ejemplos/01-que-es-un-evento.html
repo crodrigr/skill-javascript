@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 01 — Qué es un evento | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir café</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      function avisar(evento) {
+        console.log('Ocurrió un evento de tipo ' + evento.type + ' en #' + evento.target.id);
+      }
+
+      pedir.addEventListener('click', avisar);
+      console.log('Manejador registrado: todavía no ocurrió ningún evento');
+    </script>
+  </body>
+</html>

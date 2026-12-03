@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 07 — this y event dentro de un manejador | Café Aroma</title>
+  </head>
+  <body>
+    <button id="normal" onclick="console.log('atributo → this: ' + this.id + ', event.type: ' + event.type)">Atributo</button>
+    <button id="uno">Función normal y flecha</button>
+
+    <script>
+      const uno = document.getElementById('uno');
+
+      uno.addEventListener('click', function (evento) {
+        console.log('función normal → this: ' + this.id + ', currentTarget: ' + evento.currentTarget.id);
+      });
+
+      uno.addEventListener('click', (evento) => {
+        console.log('flecha → this es window: ' + (this === window) + ', currentTarget: ' + evento.currentTarget.id);
+      });
+    </script>
+  </body>
+</html>

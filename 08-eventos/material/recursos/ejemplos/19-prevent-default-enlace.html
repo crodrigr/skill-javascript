@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 19 — preventDefault en un enlace | Café Aroma</title>
+  </head>
+  <body>
+    <a id="carta" href="carta.html">Ver la carta</a>
+
+    <script>
+      const carta = document.getElementById('carta');
+
+      carta.addEventListener('click', (e) => {
+        console.log('cancelable: ' + e.cancelable + ', defaultPrevented antes: ' + e.defaultPrevented);
+        e.preventDefault();
+        console.log('defaultPrevented después: ' + e.defaultPrevented);
+        console.log('Se cancela la navegación; la página sigue acá');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 17 — Eventos del teclado | Café Aroma</title>
+  </head>
+  <body>
+    <form id="formulario"><input id="buscar" type="text" name="buscar" placeholder="Buscar producto"></form>
+
+    <script>
+      const buscar = document.getElementById('buscar');
+
+      buscar.addEventListener('keydown', (e) => {
+        console.log('keydown → key: ' + e.key + ', code: ' + e.code + ', repeat: ' + e.repeat);
+        if (e.key === 'Enter') {
+          console.log('Buscando: ' + buscar.value);
+        }
+      });
+      buscar.addEventListener('keyup', (e) => console.log('keyup → key: ' + e.key));
+    </script>
+  </body>
+</html>

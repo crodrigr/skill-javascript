@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 13 — Contador de pedidos: integrador de la sesión 1 | Café Aroma</title>
+  </head>
+  <body>
+    <contador-pedidos id="c" valor="2"></contador-pedidos>
+
+    <script>
+      class ContadorPedidos extends HTMLElement {
+        static get observedAttributes() {
+          return ['valor'];
+        }
+
+        get valor() {
+          return Number(this.getAttribute('valor'));
+        }
+
+        set valor(n) {
+          this.setAttribute('valor', Math.max(0, Number(n)));
+        }
+
+        connectedCallback() {
+          if (this.dataset.listo === 'si') {
+            return;
+          }
+          this.dataset.listo = 'si';
+          const menos = document.createElement('button');
+          menos.textContent = '−';
+          menos.addEventListener('click', () => {
+            this.valor = this.valor - 1;
+          });
+          const cuenta = document.createElement('span');
+          cuenta.className = 'cuenta';
+          const mas = document.createElement('button');
+          mas.textContent = '+';
+          mas.addEventListener('click', () => {
+            this.valor = this.valor + 1;
+          });
+          this.append(menos, cuenta, mas);
+          this.mostrar();
+        }
+
+        attributeChangedCallback(nombre, anterior, nuevo) {
+          if (anterior !== null) {
+            this.dispatchEvent(new CustomEvent('cantidad-cambiada', { detail: { valor: Number(nuevo) }, bubbles: true }));
+          }
+          this.mostrar();
+        }
+
+        mostrar() {
+          const cuenta = this.querySelector('.cuenta');
+          if (cuenta !== null) {
+            cuenta.textContent = this.valor;
+          }
+        }
+      }
+
+      customElements.define('contador-pedidos', ContadorPedidos);
+
+      const c = document.getElementById('c');
+      document.addEventListener('cantidad-cambiada', (e) => console.log('Evento cantidad-cambiada: ' + e.detail.valor));
+      console.log('Inicial: ' + c.valor + ', botones: ' + c.querySelectorAll('button').length);
+    </script>
+  </body>
+</html>

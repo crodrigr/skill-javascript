@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 24 — Eventos propios: bubbles y composed | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<button id="pedir">Pedir</button>';
+        }
+
+        emitir(tipo, opciones) {
+          this.shadowRoot.getElementById('pedir').dispatchEvent(new CustomEvent(tipo, opciones));
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      const variantes = ['solo-bubbles', 'bubbles-y-composed', 'solo-composed', 'ninguna'];
+      for (const tipo of variantes) {
+        t.shadowRoot.addEventListener(tipo, () => console.log('  ' + tipo + ' → lo recibe la raíz de la sombra'));
+        t.addEventListener(tipo, () => console.log('  ' + tipo + ' → lo recibe el anfitrión'));
+        document.addEventListener(tipo, () => console.log('  ' + tipo + ' → lo recibe document'));
+      }
+
+      console.log('1. bubbles: true');
+      t.emitir('solo-bubbles', { bubbles: true });
+      console.log('2. bubbles: true, composed: true');
+      t.emitir('bubbles-y-composed', { bubbles: true, composed: true });
+      console.log('3. composed: true');
+      t.emitir('solo-composed', { composed: true });
+      console.log('4. sin opciones');
+      t.emitir('ninguna', {});
+    </script>
+  </body>
+</html>

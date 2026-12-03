@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Un evento personalizado: emitir y escuchar</title>
+<desc id="d">Un emisor llama a dispatchEvent con un CustomEvent llamado producto-agregado que lleva en detail el nombre y el precio. Dos oyentes registrados con addEventListener, el carrito y la cocina, reciben el mismo evento y cada uno hace lo suyo. El emisor no conoce a los oyentes.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="438" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Quien emite no conoce a quien escucha</text>
+<rect x="30" y="100" width="330" height="170" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="195" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Emisor</text>
+<text x="195" y="164" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">tienda.dispatchEvent(</text>
+<text x="195" y="184" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">  new CustomEvent(</text>
+<text x="195" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">    'producto-agregado',</text>
+<text x="195" y="224" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">    { detail: { nombre, precio } }</text>
+<text x="195" y="244" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">  ))</text>
+<rect x="390" y="130" width="180" height="110" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="480" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Evento</text>
+<text x="480" y="188" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1f2937" xml:space="preserve">producto-agregado</text>
+<text x="480" y="212" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2937">detail: { Café, 4.5 }</text>
+<path d="M 362 185 L 388 185" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="600" y="80" width="330" height="96" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="765" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Oyente 1: carrito</text>
+<text x="616" y="132" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="10" font-weight="400" fill="#1f2937" xml:space="preserve">addEventListener('producto-agregado',</text>
+<text x="616" y="150" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="10" font-weight="400" fill="#1f2937" xml:space="preserve">  e =&gt; sumar(e.detail))</text>
+<path d="M 572 185 L 596 128" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="600" y="190" width="330" height="96" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="765" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Oyente 2: cocina</text>
+<text x="616" y="242" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="10" font-weight="400" fill="#1f2937" xml:space="preserve">addEventListener('producto-agregado',</text>
+<text x="616" y="260" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="10" font-weight="400" fill="#1f2937" xml:space="preserve">  e =&gt; preparar(e.detail))</text>
+<path d="M 572 185 L 596 238" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="300" width="880" height="62" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Se pueden sumar oyentes sin cambiar al emisor.</text>
+<text x="480" y="344" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2937">new Event(nombre) avisa sin datos; new CustomEvent(nombre, { detail }) lleva información.</text>
+<rect x="40" y="380" width="880" height="40" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="480" y="405" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">Por defecto el evento no burbujea ni se puede cancelar: se pide con bubbles: true y cancelable: true</text>
+</svg>

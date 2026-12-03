@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Proyecto: el panel de pedidos de Aroma | Café Aroma</title>
+    <style>
+      .linea { padding: 4px 8px; margin: 2px 0; background: #f1f5f9; }
+      .linea button { margin-left: 8px; }
+      #aviso { color: #92400e; }
+    </style>
+  </head>
+  <body>
+    <h1>Panel de Aroma</h1>
+    <section id="panel">
+      <ul id="menu">
+        <li class="producto">Café <button class="pedir" data-nombre="Café" data-precio="4.5">Pedir</button></li>
+        <li class="producto">Té <button class="pedir" data-nombre="Té" data-precio="3.2">Pedir</button></li>
+        <li class="producto">Galleta (obsequio) <button class="pedir" data-nombre="Galleta" data-precio="1.8" data-obsequio="si">Pedir</button></li>
+      </ul>
+      <h2>Tu carrito</h2>
+      <ul id="carrito"></ul>
+      <p>Total: $<span id="total">0</span> | Líneas: <span id="cantidad">0</span></p>
+      <p id="aviso"></p>
+    </section>
+
+    <script src="js/proyecto-panel-aroma.js"></script>
+  </body>
+</html>

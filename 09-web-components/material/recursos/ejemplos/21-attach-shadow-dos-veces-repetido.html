@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 21 — attachShadow por segunda vez | Café Aroma</title>
+  </head>
+  <body>
+    <!-- errores-a-proposito: esta página falla a propósito; mirá el error en la consola (F12) -->
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' });
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      console.log('Sombra creada en el constructor: ' + (t.shadowRoot !== null));
+      t.attachShadow({ mode: 'open' });
+      console.log('Esta línea no se ejecuta');
+    </script>
+  </body>
+</html>

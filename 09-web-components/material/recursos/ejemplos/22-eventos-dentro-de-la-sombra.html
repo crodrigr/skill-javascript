@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 22 — Eventos dentro de la sombra | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          const raiz = this.attachShadow({ mode: 'open' });
+          raiz.innerHTML = '<div id="caja"><button id="pedir">Pedir</button><button id="quitar">Quitar</button></div>';
+          raiz.getElementById('pedir').addEventListener('click', () => console.log('Manejador del botón Pedir'));
+          raiz.addEventListener('click', (e) => {
+            const boton = e.target.closest('button');
+            console.log('Manejador de la raíz → botón: ' + boton.id + ', currentTarget es la raíz: ' + (e.currentTarget === raiz));
+          });
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 16 — Coordenadas y botón del ratón | Café Aroma</title>
+  </head>
+  <body>
+    <div id="zona" style="width:200px;height:100px">Zona</div>
+
+    <script>
+      const zona = document.getElementById('zona');
+
+      zona.addEventListener('mousedown', (e) => {
+        console.log('Posición: (' + e.clientX + ', ' + e.clientY + ')');
+        console.log('Botón: ' + e.button + ' | con Shift: ' + e.shiftKey + ' | con Ctrl: ' + e.ctrlKey);
+      });
+    </script>
+  </body>
+</html>

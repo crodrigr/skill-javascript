@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 12 — Atributos y propiedades de un componente | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t" nombre="Café" precio="4.5" destacado></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        static get observedAttributes() {
+          return ['nombre', 'precio', 'destacado'];
+        }
+
+        get nombre() {
+          return this.getAttribute('nombre');
+        }
+
+        set nombre(valor) {
+          this.setAttribute('nombre', valor);
+        }
+
+        get precio() {
+          return Number(this.getAttribute('precio'));
+        }
+
+        set precio(valor) {
+          this.setAttribute('precio', valor);
+        }
+
+        get destacado() {
+          return this.hasAttribute('destacado');
+        }
+
+        set destacado(valor) {
+          this.toggleAttribute('destacado', Boolean(valor));
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      console.log('Atributo (texto): ' + typeof t.getAttribute('precio') + ' → propiedad (número): ' + typeof t.precio);
+      console.log('nombre: ' + t.nombre + ', precio: ' + t.precio + ', destacado: ' + t.destacado);
+
+      t.nombre = 'Té';
+      t.precio = 3.2;
+      console.log('Tras las propiedades → atributos: ' + t.getAttribute('nombre') + ', ' + t.getAttribute('precio'));
+
+      t.setAttribute('nombre', 'Galleta');
+      console.log('Tras setAttribute → propiedad nombre: ' + t.nombre);
+
+      t.destacado = false;
+      console.log('destacado = false → tiene el atributo: ' + t.hasAttribute('destacado'));
+      t.toggleAttribute('destacado');
+      console.log('toggleAttribute → destacado: ' + t.destacado);
+      console.log('HTML: ' + t.outerHTML);
+    </script>
+  </body>
+</html>

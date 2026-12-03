@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 20 — El modo closed | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-abierta id="a"></tarjeta-abierta>
+    <tarjeta-cerrada id="c"></tarjeta-cerrada>
+
+    <script>
+      class TarjetaAbierta extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<p>Abierta</p>';
+        }
+      }
+
+      class TarjetaCerrada extends HTMLElement {
+        constructor() {
+          super();
+          this.sombra = this.attachShadow({ mode: 'closed' });
+          this.sombra.innerHTML = '<p>Cerrada</p>';
+        }
+
+        texto() {
+          return this.sombra.querySelector('p').textContent;
+        }
+      }
+
+      customElements.define('tarjeta-abierta', TarjetaAbierta);
+      customElements.define('tarjeta-cerrada', TarjetaCerrada);
+
+      const a = document.getElementById('a');
+      const c = document.getElementById('c');
+      console.log('open → shadowRoot: ' + a.shadowRoot + ', modo: ' + a.shadowRoot.mode);
+      console.log('closed → shadowRoot: ' + c.shadowRoot);
+      console.log('closed → el componente usa su referencia: ' + c.texto());
+      console.log('closed → pero la referencia está a la vista: ' + (c.sombra.mode));
+    </script>
+  </body>
+</html>

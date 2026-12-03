@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 14 — Propiedades del objeto event | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      pedir.addEventListener('click', (evento) => {
+        console.log('type: ' + evento.type);
+        console.log('target: ' + evento.target.id);
+        console.log('currentTarget: ' + evento.currentTarget.id);
+        console.log('bubbles: ' + evento.bubbles);
+        console.log('cancelable: ' + evento.cancelable);
+        console.log('defaultPrevented: ' + evento.defaultPrevented);
+        console.log('isTrusted: ' + evento.isTrusted);
+        console.log('timeStamp es un número: ' + (typeof evento.timeStamp === 'number'));
+      });
+    </script>
+  </body>
+</html>

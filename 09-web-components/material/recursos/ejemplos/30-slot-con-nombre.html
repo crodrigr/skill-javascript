@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 30 — Slots con nombre | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t">
+      <span slot="nombre">Café</span>
+      <b slot="precio">$4.5</b>
+      <em>Recién molido</em>
+    </tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<h3><slot name="nombre">Sin nombre</slot></h3><p><slot name="precio">Sin precio</slot></p><div><slot></slot></div>';
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      const raiz = t.shadowRoot;
+      function asignados(ranura) {
+        const textos = [];
+        for (const nodo of ranura.assignedElements()) {
+          textos.push(nodo.textContent);
+        }
+        return textos.join(',');
+      }
+
+      console.log('slot "nombre": ' + asignados(raiz.querySelector('slot[name="nombre"]')));
+      console.log('slot "precio": ' + asignados(raiz.querySelector('slot[name="precio"]')));
+      console.log('slot por defecto: ' + asignados(raiz.querySelector('slot:not([name])')));
+      const em = t.querySelector('em');
+      console.log('El <em> va al slot: ' + (em.assignedSlot === raiz.querySelector('slot:not([name])')) + ' (slot name: "' + em.assignedSlot.name + '")');
+      console.log('Atributo slot del <span>: ' + t.querySelector('span').slot);
+      console.log('Hijos en el HTML: ' + t.children.length);
+    </script>
+  </body>
+</html>

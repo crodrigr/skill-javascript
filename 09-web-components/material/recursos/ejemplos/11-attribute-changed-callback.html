@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 11 — attributeChangedCallback y observedAttributes | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t" nombre="Café" precio="4.5" color="rojo"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        static get observedAttributes() {
+          return ['nombre', 'precio'];
+        }
+
+        attributeChangedCallback(nombre, anterior, nuevo) {
+          console.log('attributeChangedCallback: ' + nombre + ' ' + anterior + ' → ' + nuevo);
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+      console.log('--- registrada');
+
+      const t = document.getElementById('t');
+      t.setAttribute('nombre', 'Té');
+      t.setAttribute('precio', '3.2');
+      t.setAttribute('color', 'azul');
+      t.removeAttribute('precio');
+      t.setAttribute('nombre', 'Té');
+      console.log('--- fin');
+    </script>
+  </body>
+</html>

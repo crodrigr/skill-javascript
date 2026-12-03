@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 28 — Una plantilla dentro de un componente | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <tarjeta-producto nombre="Café" precio="4.5"></tarjeta-producto>
+    <tarjeta-producto nombre="Té" precio="3.2"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' });
+        }
+
+        connectedCallback() {
+          const molde = document.getElementById('tpl-tarjeta');
+          this.shadowRoot.replaceChildren(molde.content.cloneNode(true));
+          this.shadowRoot.querySelector('.nombre').textContent = this.getAttribute('nombre');
+          this.shadowRoot.querySelector('.precio').textContent = '$' + this.getAttribute('precio');
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const tarjetas = document.querySelectorAll('tarjeta-producto');
+      for (const tarjeta of tarjetas) {
+        console.log(tarjeta.shadowRoot.querySelector('.nombre').textContent + ' → ' + tarjeta.shadowRoot.querySelector('.precio').textContent);
+      }
+      console.log('La plantilla sigue completa: ' + document.getElementById('tpl-tarjeta').content.children.length + ' hijo');
+      console.log('Tarjetas en la sombra del primero: ' + tarjetas[0].shadowRoot.querySelectorAll('.tarjeta').length);
+    </script>
+  </body>
+</html>

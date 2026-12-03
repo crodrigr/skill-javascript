@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 36 — Menú de Aroma con componentes: integrador de la sesión 3 | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <template id="tpl-linea"><p class="linea"><span class="nombre"></span> <span class="precio"></span></p></template>
+    <lista-menu id="lista"></lista-menu>
+    <carrito-aroma id="carrito"></carrito-aroma>
+
+    <script>
+      const productos = [
+        { nombre: 'Café', precio: 4.5 },
+        { nombre: 'Té', precio: 3.2 },
+        { nombre: 'Galleta', precio: 1.8 },
+        { nombre: 'Medialuna', precio: 2.2 }
+      ];
+
+      class ListaMenu extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' });
+          this.shadowRoot.addEventListener('click', (e) => {
+            const boton = e.target.closest('.pedir');
+            if (boton !== null) {
+              const tarjeta = boton.closest('.tarjeta');
+              this.dispatchEvent(new CustomEvent('producto-agregado', {
+                detail: { nombre: tarjeta.dataset.nombre, precio: Number(tarjeta.dataset.precio) },
+                bubbles: true,
+                composed: true
+              }));
+            }
+          });
+        }
+
+        set productos(valor) {
+          const tarjetas = [];
+          for (const producto of valor) {
+            const copia = document.getElementById('tpl-tarjeta').content.cloneNode(true);
+            copia.querySelector('.nombre').textContent = producto.nombre;
+            copia.querySelector('.precio').textContent = '$' + producto.precio;
+            copia.querySelector('.tarjeta').dataset.nombre = producto.nombre;
+            copia.querySelector('.tarjeta').dataset.precio = producto.precio;
+            tarjetas.push(copia);
+          }
+          this.shadowRoot.replaceChildren(...tarjetas);
+        }
+      }
+
+      class CarritoAroma extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<h2><slot>Carrito</slot></h2><div class="lineas"></div><p>Total: $<span class="total">0</span></p>';
+          this.lineas = [];
+        }
+
+        connectedCallback() {
+          this.alAgregar = (e) => this.agregar(e.detail);
+          document.addEventListener('producto-agregado', this.alAgregar);
+        }
+
+        disconnectedCallback() {
+          document.removeEventListener('producto-agregado', this.alAgregar);
+        }
+
+        agregar(producto) {
+          this.lineas.push(producto);
+          const copia = document.getElementById('tpl-linea').content.cloneNode(true);
+          copia.querySelector('.nombre').textContent = producto.nombre;
+          copia.querySelector('.precio').textContent = '$' + producto.precio;
+          this.shadowRoot.querySelector('.lineas').append(copia);
+          let suma = 0;
+          for (const linea of this.lineas) {
+            suma = suma + linea.precio;
+          }
+          this.shadowRoot.querySelector('.total').textContent = Math.round(suma * 100) / 100;
+          console.log('Carrito: ' + this.lineas.length + ' líneas, total $' + this.shadowRoot.querySelector('.total').textContent);
+        }
+
+        vaciar() {
+          this.lineas = [];
+          this.shadowRoot.querySelector('.lineas').replaceChildren();
+          this.shadowRoot.querySelector('.total').textContent = 0;
+          console.log('Carrito vacío');
+        }
+      }
+
+      customElements.define('lista-menu', ListaMenu);
+      customElements.define('carrito-aroma', CarritoAroma);
+
+      document.getElementById('lista').productos = productos;
+      console.log('Menú: ' + document.getElementById('lista').shadowRoot.children.length + ' tarjetas');
+    </script>
+  </body>
+</html>

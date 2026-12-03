@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 25 — Aviso de Aroma: integrador de la sesión 2 | Café Aroma</title>
+    <style>
+      :root { --color-aviso: rgb(21, 128, 61); }
+      p { color: rgb(255, 0, 0); }
+    </style>
+  </head>
+  <body>
+    <aviso-aroma id="a1" texto="Pedido agregado"></aviso-aroma>
+    <aviso-aroma id="a2" tipo="error" texto="Sin stock de galletas"></aviso-aroma>
+
+    <script>
+      class AvisoAroma extends HTMLElement {
+        static get observedAttributes() {
+          return ['texto'];
+        }
+
+        constructor() {
+          super();
+          const raiz = this.attachShadow({ mode: 'open' });
+          raiz.innerHTML = '<style>:host { display: block; padding: 4px 8px; border: 2px solid var(--color-aviso, rgb(30, 64, 175)); } :host([tipo="error"]) { border-color: rgb(185, 28, 28); } p { margin: 0; }</style><p></p><button>Cerrar</button>';
+          raiz.querySelector('button').addEventListener('click', () => {
+            this.dispatchEvent(new CustomEvent('aviso-cerrado', { detail: { texto: this.getAttribute('texto') }, bubbles: true, composed: true }));
+          });
+        }
+
+        attributeChangedCallback(nombre, anterior, nuevo) {
+          this.shadowRoot.querySelector('p').textContent = nuevo;
+        }
+      }
+
+      customElements.define('aviso-aroma', AvisoAroma);
+
+      function estilo(id) {
+        const aviso = document.getElementById(id);
+        return getComputedStyle(aviso).borderTopColor + ' | texto: ' + getComputedStyle(aviso.shadowRoot.querySelector('p')).color;
+      }
+
+      console.log('a1 → borde ' + estilo('a1'));
+      console.log('a2 → borde ' + estilo('a2'));
+
+      document.addEventListener('aviso-cerrado', (e) => {
+        console.log('Cerrado: "' + e.detail.texto + '" (target: ' + e.target.id + ')');
+        e.target.remove();
+      });
+    </script>
+  </body>
+</html>

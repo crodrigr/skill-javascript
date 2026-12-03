@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 10 — removeEventListener: quitar un manejador | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      function saludar() {
+        console.log('saludar');
+      }
+
+      pedir.addEventListener('click', saludar);
+      pedir.addEventListener('click', () => console.log('flecha A'));
+
+      pedir.removeEventListener('click', saludar);
+      pedir.removeEventListener('click', () => console.log('flecha A'));
+
+      console.log('Quitados: saludar (con nombre) y una flecha igual pero distinta');
+    </script>
+  </body>
+</html>

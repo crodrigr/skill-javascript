@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">El ciclo de vida de un Custom Element</title>
+<desc id="d">Una línea de tiempo con los callbacks. Al crear el elemento se ejecuta el constructor una sola vez. Al entrar en la página se ejecuta connectedCallback. Cada vez que cambia un atributo vigilado se ejecuta attributeChangedCallback. Al salir de la página se ejecuta disconnectedCallback. Si el elemento se vuelve a agregar, se repiten connectedCallback y disconnectedCallback pero no el constructor. adoptedCallback solo ocurre al pasar a otro documento.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="478" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Cuándo llama el navegador a cada función</text>
+<rect x="24" y="70" width="218" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="133" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">1</text>
+<text x="133" y="132" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">constructor</text>
+<text x="133" y="164" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">se crea el elemento</text>
+<text x="133" y="188" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">una sola vez</text>
+<text x="133" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">isConnected: false</text>
+<path d="M 244 165 L 255 165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="257" y="70" width="218" height="190" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="366" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">2</text>
+<text x="366" y="132" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">connectedCallback</text>
+<text x="366" y="164" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">entra en la página</text>
+<text x="366" y="188" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">cada vez que se conecta</text>
+<text x="366" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">armar el contenido</text>
+<path d="M 477 165 L 488 165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="490" y="70" width="218" height="190" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="599" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">3</text>
+<text x="599" y="132" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1f2937" xml:space="preserve">attributeChangedCallback</text>
+<text x="599" y="164" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">cambia un atributo</text>
+<text x="599" y="188" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">solo los de observedAttributes</text>
+<text x="599" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">(nombre, anterior, nuevo)</text>
+<path d="M 710 165 L 721 165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="723" y="70" width="218" height="190" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="832" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">4</text>
+<text x="832" y="132" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1f2937" xml:space="preserve">disconnectedCallback</text>
+<text x="832" y="164" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">sale de la página</text>
+<text x="832" y="188" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">cada vez que se quita</text>
+<text x="832" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">limpiar oyentes</text>
+<path d="M 840 262 C 840 300 500 300 340 264" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="600" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">si se vuelve a agregar: se repiten 2 y 4, no el constructor</text>
+<rect x="40" y="346" width="880" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="480" y="374" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">adoptedCallback: solo al pasar a otro documento (se menciona, no se practica)</text>
+<rect x="40" y="404" width="880" height="56" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="428" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Un elemento que ya estaba en el HTML se actualiza (upgrade) al registrar la clase:</text>
+<text x="480" y="448" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2937">constructor → attributeChangedCallback → connectedCallback.</text>
+</svg>

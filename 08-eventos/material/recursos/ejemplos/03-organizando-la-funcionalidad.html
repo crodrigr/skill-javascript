@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 03 — Organizar la funcionalidad: el HTML llama, el script decide | Café Aroma</title>
+  </head>
+  <body>
+    <button onclick="agregar('Café', 4.5)">Café $4.5</button>
+    <button onclick="agregar('Té', 3.2)">Té $3.2</button>
+    <button onclick="vaciar()">Vaciar</button>
+    <p>Productos: <span id="cantidad">0</span> | Total: $<span id="total">0</span></p>
+
+    <script>
+      const carrito = [];
+
+      function actualizar() {
+        let total = 0;
+        for (const linea of carrito) {
+          total = total + linea.precio;
+        }
+        document.getElementById('cantidad').textContent = carrito.length;
+        document.getElementById('total').textContent = total;
+        console.log('Carrito: ' + carrito.length + ' productos, total $' + total);
+      }
+
+      function agregar(nombre, precio) {
+        carrito.push({ nombre: nombre, precio: precio });
+        actualizar();
+      }
+
+      function vaciar() {
+        carrito.length = 0;
+        actualizar();
+      }
+    </script>
+  </body>
+</html>

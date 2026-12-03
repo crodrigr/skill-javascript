@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 18 — Eventos de formulario: input, change y submit | Café Aroma</title>
+  </head>
+  <body>
+    <form id="pedido">
+      <input id="producto" type="text" name="producto">
+      <button type="submit">Enviar</button>
+    </form>
+
+    <script>
+      const form = document.getElementById('pedido');
+      const producto = document.getElementById('producto');
+
+      producto.addEventListener('input', (e) => console.log('input → ' + e.target.value));
+      producto.addEventListener('change', (e) => console.log('change → ' + e.target.value));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        console.log('submit → se enviaría: ' + producto.value);
+      });
+    </script>
+  </body>
+</html>

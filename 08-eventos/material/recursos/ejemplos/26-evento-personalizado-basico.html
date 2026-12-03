@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 26 — Un evento personalizado con Event | Café Aroma</title>
+  </head>
+  <body>
+    <section id="tienda"><p id="estado">Tienda cerrada</p></section>
+
+    <script>
+      const tienda = document.getElementById('tienda');
+      const estado = document.getElementById('estado');
+
+      tienda.addEventListener('tienda-abierta', (evento) => {
+        estado.textContent = 'Tienda abierta';
+        console.log('Escuché: ' + evento.type + ' (isTrusted: ' + evento.isTrusted + ')');
+      });
+
+      console.log('Antes: ' + estado.textContent);
+      const evento = new Event('tienda-abierta');
+      tienda.dispatchEvent(evento);
+      console.log('Después: ' + estado.textContent);
+    </script>
+  </body>
+</html>

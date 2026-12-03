@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 29 — El slot por defecto | Café Aroma</title>
+  </head>
+  <body>
+    <aviso-aroma id="a1">Pedido listo</aviso-aroma>
+    <aviso-aroma id="a2"></aviso-aroma>
+
+    <script>
+      class AvisoAroma extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<p><strong>Aviso:</strong> <slot>Sin mensaje</slot></p>';
+        }
+      }
+
+      customElements.define('aviso-aroma', AvisoAroma);
+
+      for (const id of ['a1', 'a2']) {
+        const aviso = document.getElementById(id);
+        const ranura = aviso.shadowRoot.querySelector('slot');
+        const asignados = ranura.assignedNodes();
+        console.log(id + ' → nodos asignados: ' + asignados.length + (asignados.length > 0 ? ' ("' + asignados[0].textContent + '")' : ''));
+        const visibles = [];
+        for (const nodo of ranura.assignedNodes({ flatten: true })) {
+          visibles.push(nodo.textContent);
+        }
+        console.log(id + ' → lo que muestra el slot: ' + visibles.join(''));
+        console.log(id + ' → hijos en el HTML (no cambian): ' + aviso.childNodes.length);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 06 — Pasar parámetros a un manejador | Café Aroma</title>
+  </head>
+  <body>
+    <button id="a" onclick="pedir('Café', 4.5)">Atributo HTML</button>
+    <button id="b">setAttribute</button>
+    <button id="c">Función de flecha</button>
+    <button id="d" onclick="pedir(this.id, 0)">Con this</button>
+
+    <script>
+      function pedir(producto, precio) {
+        console.log('Pedido: ' + producto + ' a $' + precio);
+      }
+
+      document.getElementById('b').setAttribute('onclick', "pedir('Té', 3.2)");
+
+      const medialuna = { nombre: 'Medialuna', precio: 2.2 };
+      document.getElementById('c').addEventListener('click', () => pedir(medialuna.nombre, medialuna.precio));
+
+      console.log('Listo: cuatro botones, cuatro formas de pasar datos');
+    </script>
+  </body>
+</html>

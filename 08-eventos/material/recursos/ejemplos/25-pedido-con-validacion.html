@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 25 — Pedido con validación: integrador de la sesión 2 | Café Aroma</title>
+  </head>
+  <body>
+    <form id="pedido">
+      <input id="producto" type="text" name="producto" placeholder="Producto">
+      <input id="cantidad" type="number" name="cantidad" value="1">
+      <button type="submit">Pedir</button>
+    </form>
+    <p id="mensaje"></p>
+    <ul id="lista"></ul>
+
+    <script>
+      const form = document.getElementById('pedido');
+      const producto = document.getElementById('producto');
+      const cantidad = document.getElementById('cantidad');
+      const mensaje = document.getElementById('mensaje');
+      const lista = document.getElementById('lista');
+
+      producto.addEventListener('input', () => {
+        mensaje.textContent = producto.value.trim() === '' ? 'Escribí un producto' : '';
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = producto.value.trim();
+        const unidades = Number(cantidad.value);
+        if (nombre === '' || unidades < 1) {
+          mensaje.textContent = 'Revisá el producto y la cantidad';
+          console.log('Rechazado: ' + mensaje.textContent);
+          return;
+        }
+        const item = document.createElement('li');
+        item.textContent = nombre + ' × ' + unidades;
+        lista.append(item);
+        form.reset();
+        console.log('Agregado: ' + item.textContent + ' | pedidos: ' + lista.children.length);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          form.reset();
+          mensaje.textContent = '';
+          console.log('Escape: formulario limpio');
+        }
+      });
+
+      window.addEventListener('offline', () => {
+        mensaje.textContent = 'Sin conexión';
+        console.log('offline → ' + mensaje.textContent);
+      });
+    </script>
+  </body>
+</html>

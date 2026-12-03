@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 04 — Una clase hija sin llamar a super() | Café Aroma</title>
+  </head>
+  <body>
+    <!-- errores-a-proposito: esta página falla a propósito; mirá el error en la consola (F12) -->
+    <p>Esta página solo usa la consola.</p>
+
+    <script>
+      class Producto {
+        constructor(nombre) {
+          this.nombre = nombre;
+        }
+      }
+
+      class Bebida extends Producto {
+        constructor(nombre, tamanio) {
+          this.tamanio = tamanio;
+          super(nombre);
+        }
+      }
+
+      console.log('Antes de crear la bebida');
+      const cafe = new Bebida('Café', 'grande');
+      console.log('Esta línea no se ejecuta');
+    </script>
+  </body>
+</html>

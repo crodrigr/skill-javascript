@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 05 — setAttribute('onclick', …): el atributo como texto | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      function pedir(producto) {
+        console.log('Pedido: ' + producto);
+      }
+
+      const boton = document.getElementById('pedir');
+      console.log('Antes → onclick: ' + boton.onclick);
+
+      boton.setAttribute('onclick', "pedir('Té')");
+      console.log('Después → typeof onclick: ' + typeof boton.onclick);
+      console.log('El atributo guarda un texto: ' + boton.getAttribute('onclick'));
+
+      boton.setAttribute('onclick', "pedir('Galleta')");
+      console.log('Cambiado a: ' + boton.getAttribute('onclick'));
+    </script>
+  </body>
+</html>

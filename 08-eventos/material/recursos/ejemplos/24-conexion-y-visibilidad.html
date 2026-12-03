@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 24 — Eventos del navegador: conexión y visibilidad | Café Aroma</title>
+  </head>
+  <body>
+    <p id="estado">Conectado</p>
+
+    <script>
+      const estado = document.getElementById('estado');
+
+      window.addEventListener('offline', () => {
+        estado.textContent = 'Sin conexión: los pedidos quedan guardados';
+        console.log('offline → ' + estado.textContent);
+      });
+
+      window.addEventListener('online', () => {
+        estado.textContent = 'Conectado';
+        console.log('online → ' + estado.textContent);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        console.log('visibilitychange → el estado es un texto: ' + (typeof document.visibilityState === 'string'));
+      });
+    </script>
+  </body>
+</html>

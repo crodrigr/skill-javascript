@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 22 — Eventos de carga de la página | Café Aroma</title>
+  </head>
+  <body>
+    <p id="p">Hola</p>
+
+    <script>
+      console.log('1. Al ejecutarse el script, readyState: ' + document.readyState);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('3. DOMContentLoaded, readyState: ' + document.readyState);
+      });
+
+      window.addEventListener('load', () => {
+        console.log('4. load, readyState: ' + document.readyState);
+      });
+
+      document.addEventListener('readystatechange', () => {
+        console.log('(readystatechange → ' + document.readyState + ')');
+      });
+
+      console.log('2. Fin del script');
+    </script>
+  </body>
+</html>

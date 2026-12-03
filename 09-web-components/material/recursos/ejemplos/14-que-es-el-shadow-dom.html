@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 14 — Qué es el Shadow DOM | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' });
+          const titulo = document.createElement('p');
+          titulo.textContent = 'Café';
+          this.shadowRoot.append(titulo);
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      console.log('Hijos del anfitrión (árbol de la página): ' + t.children.length);
+      console.log('Hijos de la sombra (árbol interno): ' + t.shadowRoot.children.length);
+      console.log('Texto del anfitrión: "' + t.textContent + '"');
+      console.log('Texto dentro de la sombra: "' + t.shadowRoot.firstElementChild.textContent + '"');
+      console.log('shadowRoot.host es el anfitrión: ' + (t.shadowRoot.host === t));
+      console.log('Modo: ' + t.shadowRoot.mode);
+      console.log('shadowRoot es un DocumentFragment: ' + (t.shadowRoot instanceof DocumentFragment));
+    </script>
+  </body>
+</html>

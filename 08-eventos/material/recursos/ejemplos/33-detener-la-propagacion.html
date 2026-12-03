@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 33 — Detener la propagación | Café Aroma</title>
+  </head>
+  <body>
+    <div id="a">
+      <div id="b">
+        <button id="c">Pedir</button>
+      </div>
+    </div>
+
+    <script>
+      let modo = 'ninguno';
+
+      document.getElementById('a').addEventListener('click', () => console.log('  a'));
+
+      const b = document.getElementById('b');
+      b.addEventListener('click', (e) => {
+        console.log('  b-1');
+        if (modo === 'stop') {
+          e.stopPropagation();
+        }
+        if (modo === 'inmediata') {
+          e.stopImmediatePropagation();
+        }
+      });
+      b.addEventListener('click', () => console.log('  b-2'));
+    </script>
+  </body>
+</html>

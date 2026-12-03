@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 02 — Un evento mediante un atributo HTML | Café Aroma</title>
+  </head>
+  <body>
+    <button id="b1" onclick="pedir('Café')">Pedir café</button>
+    <button id="b2" onclick="pedir('Té')">Pedir té</button>
+
+    <script>
+      function pedir(producto) {
+        console.log('Pedido: ' + producto);
+      }
+
+      console.log('typeof window.pedir: ' + typeof window.pedir);
+      console.log('Atributo del primer botón: ' + document.getElementById('b1').getAttribute('onclick'));
+      console.log('Tipo de la propiedad onclick: ' + typeof document.getElementById('b1').onclick);
+    </script>
+  </body>
+</html>

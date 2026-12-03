@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 10 — El constructor no es el lugar para leer atributos | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="en-html" nombre="Café"></tarjeta-producto>
+    <div id="menu"></div>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          console.log('  constructor → nombre: ' + this.getAttribute('nombre') + ', hijos: ' + this.childNodes.length);
+        }
+
+        connectedCallback() {
+          console.log('  connectedCallback → nombre: ' + this.getAttribute('nombre'));
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      console.log('Creada con createElement:');
+      const nueva = document.createElement('tarjeta-producto');
+      nueva.setAttribute('nombre', 'Té');
+      console.log('  (atributo escrito después del constructor)');
+      document.getElementById('menu').append(nueva);
+    </script>
+  </body>
+</html>

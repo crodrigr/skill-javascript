@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 08 — El ciclo de vida: constructor, connected y disconnected | Café Aroma</title>
+  </head>
+  <body>
+    <div id="menu"></div>
+
+    <script>
+      class AvisoAroma extends HTMLElement {
+        constructor() {
+          super();
+          console.log('constructor → conectado: ' + this.isConnected);
+        }
+
+        connectedCallback() {
+          console.log('connectedCallback → conectado: ' + this.isConnected);
+        }
+
+        disconnectedCallback() {
+          console.log('disconnectedCallback → conectado: ' + this.isConnected);
+        }
+      }
+
+      customElements.define('aviso-aroma', AvisoAroma);
+
+      const menu = document.getElementById('menu');
+      console.log('1. Crear el elemento');
+      const aviso = document.createElement('aviso-aroma');
+      console.log('2. Agregarlo a la página');
+      menu.append(aviso);
+      console.log('3. Quitarlo de la página');
+      aviso.remove();
+      console.log('4. Volver a agregarlo');
+      menu.append(aviso);
+      console.log('5. Quitarlo otra vez');
+      aviso.remove();
+    </script>
+  </body>
+</html>

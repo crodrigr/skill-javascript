@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 34 — Delegación de eventos | Café Aroma</title>
+  </head>
+  <body>
+    <ul id="lista">
+      <li>Café <button class="quitar">Quitar</button></li>
+      <li>Té <button class="quitar">Quitar</button></li>
+    </ul>
+    <p>Pedidos: <span id="cantidad">2</span></p>
+
+    <script>
+      const lista = document.getElementById('lista');
+      const cantidad = document.getElementById('cantidad');
+
+      lista.addEventListener('click', (e) => {
+        const boton = e.target.closest('.quitar');
+        if (boton === null) {
+          console.log('Clic fuera de un botón «Quitar»: se ignora');
+          return;
+        }
+        const fila = boton.closest('li');
+        console.log('Quitado: ' + fila.firstChild.textContent.trim());
+        fila.remove();
+        cantidad.textContent = lista.children.length;
+      });
+
+      const nuevo = document.createElement('li');
+      nuevo.innerHTML = 'Galleta <button class="quitar">Quitar</button>';
+      lista.append(nuevo);
+      cantidad.textContent = lista.children.length;
+      console.log('Pedidos: ' + cantidad.textContent + ' (un solo manejador registrado)');
+    </script>
+  </body>
+</html>

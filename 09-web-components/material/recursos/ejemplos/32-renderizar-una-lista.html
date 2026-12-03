@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 32 — Renderizar una lista de datos | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <div id="menu"></div>
+
+    <script>
+      const productos = [
+        { nombre: 'Café', precio: 4.5 },
+        { nombre: 'Té', precio: 3.2 },
+        { nombre: 'Galleta', precio: 1.8 },
+        { nombre: 'Medialuna', precio: 2.2 }
+      ];
+
+      function crearTarjeta(producto) {
+        const copia = document.getElementById('tpl-tarjeta').content.cloneNode(true);
+        copia.querySelector('.nombre').textContent = producto.nombre;
+        copia.querySelector('.precio').textContent = '$' + producto.precio;
+        return copia;
+      }
+
+      const menu = document.getElementById('menu');
+      for (const producto of productos) {
+        menu.append(crearTarjeta(producto));
+      }
+
+      console.log('Productos: ' + productos.length + ' → tarjetas: ' + menu.children.length);
+      const nombres = [];
+      for (const tarjeta of menu.children) {
+        nombres.push(tarjeta.querySelector('.nombre').textContent);
+      }
+      console.log('En orden: ' + nombres.join(', '));
+
+      menu.append(crearTarjeta({ nombre: 'Brownie', precio: 2.8 }));
+      console.log('Con un producto más: ' + menu.children.length + ' tarjetas');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 28 — Event frente a CustomEvent | Café Aroma</title>
+  </head>
+  <body>
+    <div id="zona">Zona</div>
+
+    <script>
+      const a = new Event('aviso');
+      const b = new CustomEvent('aviso', { detail: { texto: 'Hola' } });
+
+      console.log('Event       → detail: ' + a.detail + ', bubbles: ' + a.bubbles + ', cancelable: ' + a.cancelable);
+      console.log('CustomEvent → detail: ' + JSON.stringify(b.detail) + ', bubbles: ' + b.bubbles + ', cancelable: ' + b.cancelable);
+      console.log('CustomEvent hereda de Event: ' + (b instanceof Event));
+
+      const c = new CustomEvent('aviso', { detail: 1, bubbles: true, cancelable: true });
+      console.log('Con opciones → bubbles: ' + c.bubbles + ', cancelable: ' + c.cancelable);
+    </script>
+  </body>
+</html>

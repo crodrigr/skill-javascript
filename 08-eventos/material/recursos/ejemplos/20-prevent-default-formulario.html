@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 20 — preventDefault en un formulario: validar antes de enviar | Café Aroma</title>
+  </head>
+  <body>
+    <form id="pedido">
+      <input id="cantidad" type="number" name="cantidad">
+      <p id="mensaje"></p>
+      <button type="submit">Pedir</button>
+    </form>
+
+    <script>
+      const form = document.getElementById('pedido');
+      const cantidad = document.getElementById('cantidad');
+      const mensaje = document.getElementById('mensaje');
+
+      form.addEventListener('submit', (e) => {
+        const n = Number(cantidad.value);
+        if (n < 1) {
+          e.preventDefault();
+          mensaje.textContent = 'La cantidad debe ser al menos 1';
+          console.log('Envío cancelado: ' + mensaje.textContent);
+        } else {
+          e.preventDefault();
+          mensaje.textContent = '';
+          console.log('Datos válidos, se enviarían: ' + n + ' unidades');
+        }
+      });
+    </script>
+  </body>
+</html>

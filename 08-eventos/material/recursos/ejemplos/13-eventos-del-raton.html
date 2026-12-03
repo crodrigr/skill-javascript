@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 13 — Eventos del ratón | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      for (const tipo of ['click', 'dblclick', 'contextmenu', 'mouseover', 'mouseout']) {
+        pedir.addEventListener(tipo, (evento) => console.log('Ocurrió: ' + evento.type));
+      }
+      console.log('Escuchando cinco eventos del ratón');
+    </script>
+  </body>
+</html>

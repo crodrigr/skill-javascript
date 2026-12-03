@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 06 — La misma clase con dos nombres | Café Aroma</title>
+  </head>
+  <body>
+    <!-- errores-a-proposito: esta página falla a propósito; mirá el error en la consola (F12) -->
+    <mi-tarjeta></mi-tarjeta>
+
+    <script>
+      class MiTarjeta extends HTMLElement {}
+
+      customElements.define('mi-tarjeta', MiTarjeta);
+      console.log('Primer registro hecho');
+      customElements.define('otra-tarjeta', MiTarjeta);
+      console.log('Esta línea no se ejecuta');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 31 — Renderizar un dato con una plantilla | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <div id="menu"></div>
+
+    <script>
+      function crearTarjeta(producto) {
+        const molde = document.getElementById('tpl-tarjeta');
+        const copia = molde.content.cloneNode(true);
+        copia.querySelector('.nombre').textContent = producto.nombre;
+        copia.querySelector('.precio').textContent = '$' + producto.precio;
+        copia.querySelector('.tarjeta').dataset.precio = producto.precio;
+        return copia;
+      }
+
+      const menu = document.getElementById('menu');
+      menu.append(crearTarjeta({ nombre: 'Café', precio: 4.5 }));
+
+      console.log('Tarjetas en el menú: ' + menu.children.length);
+      console.log(menu.firstElementChild.outerHTML.replace(/\s+/g, ' '));
+      console.log('La plantilla no cambió: ' + document.getElementById('tpl-tarjeta').content.querySelector('.nombre').textContent.length + ' caracteres en su nombre');
+    </script>
+  </body>
+</html>

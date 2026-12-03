@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 19 — Lo que sí atraviesa la sombra: variables CSS y herencia | Café Aroma</title>
+    <style>
+      :root { --color-marca: rgb(180, 83, 9); }
+      body { color: rgb(0, 0, 128); font-size: 20px; }
+    </style>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<style>.marca { color: var(--color-marca); } .borde { border: 2px solid var(--color-borde, rgb(0, 0, 0)); }</style><p class="marca" id="marca">Con variable</p><p id="heredado">Sin estilo propio</p><p class="borde" id="borde">Con respaldo</p>';
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const raiz = document.getElementById('t').shadowRoot;
+      console.log('Variable --color-marca: ' + getComputedStyle(raiz.getElementById('marca')).color);
+      console.log('Color heredado de body: ' + getComputedStyle(raiz.getElementById('heredado')).color);
+      console.log('Tamaño heredado: ' + getComputedStyle(raiz.getElementById('heredado')).fontSize);
+      console.log('Variable sin definir (respaldo): ' + getComputedStyle(raiz.getElementById('borde')).borderTopColor);
+    </script>
+  </body>
+</html>

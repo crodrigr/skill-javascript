@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 12 — Pedidos con eventos: integrador de la sesión 1 | Café Aroma</title>
+  </head>
+  <body>
+    <ul id="menu">
+      <li><span class="nombre">Café</span> <button class="pedir" data-precio="4.5">Pedir</button></li>
+      <li><span class="nombre">Té</span> <button class="pedir" data-precio="3.2">Pedir</button></li>
+      <li><span class="nombre">Galleta</span> <button class="pedir" data-precio="1.8">Pedir</button></li>
+    </ul>
+    <button id="cerrar">Cerrar pedidos</button>
+    <p>Pedidos: <span id="cantidad">0</span> | Total: $<span id="total">0</span></p>
+
+    <script>
+      const cantidad = document.getElementById('cantidad');
+      const total = document.getElementById('total');
+      const manejadores = [];
+      let pedidos = 0;
+      let importe = 0;
+
+      document.querySelectorAll('.pedir').forEach((boton) => {
+        const nombre = boton.previousElementSibling.textContent;
+        const precio = Number(boton.dataset.precio);
+
+        const pedir = () => {
+          pedidos = pedidos + 1;
+          importe = importe + precio;
+          cantidad.textContent = pedidos;
+          total.textContent = importe;
+          console.log('Pedido: ' + nombre + ' → ' + pedidos + ' pedidos, total $' + importe);
+        };
+
+        boton.addEventListener('click', pedir);
+        manejadores.push({ boton: boton, pedir: pedir });
+      });
+
+      document.getElementById('cerrar').addEventListener('click', () => {
+        for (const m of manejadores) {
+          m.boton.removeEventListener('click', m.pedir);
+        }
+        console.log('Pedidos cerrados: los botones ya no responden');
+      }, { once: true });
+    </script>
+  </body>
+</html>

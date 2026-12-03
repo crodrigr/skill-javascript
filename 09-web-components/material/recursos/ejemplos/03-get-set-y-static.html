@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 03 — get, set y static | Café Aroma</title>
+  </head>
+  <body>
+    <p>Esta página solo usa la consola.</p>
+
+    <script>
+      class Producto {
+        constructor(nombre, precio) {
+          this.nombre = nombre;
+          this._precio = precio;
+        }
+
+        get precio() {
+          return this._precio;
+        }
+
+        set precio(valor) {
+          this._precio = Number(valor);
+          console.log('set precio → ' + this._precio);
+        }
+
+        get precioConIva() {
+          return Math.round(this._precio * 1.21 * 100) / 100;
+        }
+
+        static desde(datos) {
+          return new Producto(datos.nombre, datos.precio);
+        }
+      }
+
+      const cafe = new Producto('Café', 4.5);
+      console.log('get precio: ' + cafe.precio);
+      cafe.precio = '5';
+      console.log('Con IVA: ' + cafe.precioConIva);
+      const te = Producto.desde({ nombre: 'Té', precio: 3.2 });
+      console.log('static desde → ' + te.nombre + ' a $' + te.precio);
+      console.log('cafe.desde existe: ' + (typeof cafe.desde));
+    </script>
+  </body>
+</html>

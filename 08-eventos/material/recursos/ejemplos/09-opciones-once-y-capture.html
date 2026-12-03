@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 09 — Las opciones de addEventListener: once y capture | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      pedir.addEventListener('click', () => console.log('bienvenida (once)'), { once: true });
+      pedir.addEventListener('click', () => console.log('pedido registrado'));
+
+      function f() {
+        console.log('f se ejecutó');
+      }
+
+      pedir.addEventListener('click', f);
+      pedir.addEventListener('click', f, true);
+      console.log('f registrada dos veces, con capture distinto');
+    </script>
+  </body>
+</html>

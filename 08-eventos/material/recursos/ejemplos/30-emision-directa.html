@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 30 — Emisión directa con dispatchEvent | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      pedir.addEventListener('click', () => console.log('manejador de click'));
+      pedir.addEventListener('aviso', () => console.log('manejador de aviso'));
+
+      console.log('1. Antes de emitir');
+      const resultado = pedir.dispatchEvent(new Event('aviso'));
+      console.log('2. dispatchEvent devolvió: ' + resultado);
+
+      pedir.dispatchEvent(new Event('click'));
+      pedir.click();
+      console.log('3. Fin');
+    </script>
+  </body>
+</html>

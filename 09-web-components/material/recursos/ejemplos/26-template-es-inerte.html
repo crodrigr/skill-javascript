@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 26 — El contenido de un template es inerte | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tp">
+      <img id="imagen" src="img/cafe.svg" alt="Taza de café">
+      <p class="texto">Hola desde la plantilla</p>
+    </template>
+    <div id="menu"></div>
+
+    <script>
+      const tp = document.getElementById('tp');
+      console.log('Hijos del <template>: ' + tp.children.length);
+      console.log('Hijos de template.content: ' + tp.content.children.length);
+      console.log('document.querySelector(".texto"): ' + document.querySelector('.texto'));
+      console.log('template.content.querySelector(".texto"): ' + tp.content.querySelector('.texto').textContent);
+      console.log('content es un: ' + tp.content.constructor.name);
+
+      setTimeout(() => {
+        console.log('Ancho de la imagen dentro del template: ' + tp.content.querySelector('img').naturalWidth);
+        document.getElementById('menu').append(tp.content.cloneNode(true));
+        setTimeout(() => {
+          console.log('Ancho de la imagen del clon, ya en la página: ' + document.querySelector('#menu img').naturalWidth);
+        }, 200);
+      }, 200);
+    </script>
+  </body>
+</html>

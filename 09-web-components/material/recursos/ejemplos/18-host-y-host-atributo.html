@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 18 — :host y :host([atributo]) | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<style>:host { display: block; border: 2px solid rgb(0, 0, 255); } :host([destacado]) { border-color: rgb(255, 0, 0); }</style><p>Café</p>';
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      function borde() {
+        const estilo = getComputedStyle(t);
+        return estilo.display + ', borde ' + estilo.borderTopColor;
+      }
+
+      console.log('Normal → ' + borde());
+      t.setAttribute('destacado', '');
+      console.log('Con destacado → ' + borde());
+      t.removeAttribute('destacado');
+      console.log('Sin destacado → ' + borde());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Atributos y propiedades sincronizados</title>
+<desc id="d">El atributo del HTML, por ejemplo nombre igual a Café, siempre es texto. La propiedad de JavaScript, que se escribe con un set y se lee con un get, puede ser de cualquier tipo. El set llama a setAttribute y el get llama a getAttribute, de modo que los dos coinciden. Cuando el atributo cambia, el navegador ejecuta attributeChangedCallback, que actualiza la vista.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="438" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Un solo origen de verdad: el atributo</text>
+<rect x="30" y="70" width="270" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="165" y="100" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Atributo (HTML)</text>
+<text x="165" y="136" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">&lt;tarjeta-producto</text>
+<text x="165" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">  nombre="Café"&gt;</text>
+<text x="165" y="192" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">siempre es texto</text>
+<rect x="30" y="250" width="270" height="110" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="165" y="280" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Propiedad (JavaScript)</text>
+<text x="165" y="312" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">t.nombre = 'Té'</text>
+<text x="165" y="338" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">cualquier tipo de valor</text>
+<rect x="360" y="130" width="250" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="485" y="160" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">set nombre(v) {</text>
+<text x="485" y="180" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">  setAttribute(…)</text>
+<text x="485" y="200" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">}</text>
+<text x="485" y="224" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">get nombre() {</text>
+<text x="485" y="244" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">  getAttribute(…) }</text>
+<text x="485" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">get / set</text>
+<rect x="670" y="130" width="260" height="150" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="800" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">attributeChangedCallback</text>
+<text x="800" y="188" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="400" fill="#1f2937" xml:space="preserve">(nombre, anterior, nuevo)</text>
+<text x="800" y="222" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2937">actualiza la vista</text>
+<text x="800" y="246" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">solo para observedAttributes</text>
+<path d="M 302 145 L 358 190" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 302 305 L 358 235" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 612 205 L 668 205" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="382" width="880" height="44" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="409.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Los atributos son texto: Number(this.getAttribute('precio')). Los booleanos: toggleAttribute y hasAttribute.</text>
+</svg>

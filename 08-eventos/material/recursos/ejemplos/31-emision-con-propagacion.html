@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 31 — Emisión con propagación: bubbles | Café Aroma</title>
+  </head>
+  <body>
+    <div id="tienda">
+      <ul id="menu">
+        <li id="cafe">Café</li>
+      </ul>
+    </div>
+
+    <script>
+      const tienda = document.getElementById('tienda');
+      const menu = document.getElementById('menu');
+      const cafe = document.getElementById('cafe');
+
+      tienda.addEventListener('seleccionado', (e) => console.log('tienda escucha (target: ' + e.target.id + ')'));
+      menu.addEventListener('seleccionado', (e) => console.log('menu escucha (target: ' + e.target.id + ')'));
+      cafe.addEventListener('seleccionado', (e) => console.log('cafe escucha (target: ' + e.target.id + ')'));
+
+      console.log('--- sin bubbles');
+      cafe.dispatchEvent(new CustomEvent('seleccionado'));
+
+      console.log('--- con bubbles');
+      cafe.dispatchEvent(new CustomEvent('seleccionado', { bubbles: true }));
+    </script>
+  </body>
+</html>

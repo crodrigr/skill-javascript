@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Proyecto: el menú de Aroma con componentes | Café Aroma</title>
+    <style>
+      :root { --color-marca: rgb(180, 83, 9); }
+      body { font-family: sans-serif; }
+    </style>
+  </head>
+  <body>
+    <h1>Menú de Aroma</h1>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <p class="descripcion"><slot>Sin descripción</slot></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <template id="tpl-linea">
+      <p class="linea"><span class="nombre"></span> <span class="precio"></span></p>
+    </template>
+    <lista-menu id="lista"></lista-menu>
+    <carrito-aroma id="carrito">Tu pedido</carrito-aroma>
+
+    <script src="js/proyecto-menu-componentes.js"></script>
+  </body>
+</html>

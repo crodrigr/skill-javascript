@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Tres formas de asociar un manejador</title>
+<desc id="d">Comparación de tres formas. El atributo HTML onclick escribe el código en la etiqueta y permite un solo manejador. La propiedad onclick se asigna desde JavaScript y también permite un solo manejador, que se quita con null. addEventListener permite varios manejadores, admite opciones como once y capture, y se quita con removeEventListener.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="468" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Tres formas, de la más simple a la recomendada</text>
+<rect x="30" y="66" width="290" height="300" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="175" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Atributo HTML</text>
+<rect x="42" y="114" width="266" height="38" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="175" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1f2937" xml:space="preserve">&lt;button onclick="pedir()"&gt;</text>
+<text x="54" y="190" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  código en la etiqueta</text>
+<text x="54" y="228" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  UN manejador</text>
+<text x="54" y="266" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  sin opciones</text>
+<text x="54" y="304" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  se mezcla HTML y JS</text>
+<rect x="340" y="66" width="290" height="300" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="485" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Propiedad onclick</text>
+<rect x="352" y="114" width="266" height="38" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="485" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1f2937" xml:space="preserve">boton.onclick = pedir</text>
+<text x="364" y="190" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  se asigna desde JS</text>
+<text x="364" y="228" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  UN manejador (reemplaza)</text>
+<text x="364" y="266" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  se quita con = null</text>
+<text x="364" y="304" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  comparte ranura con el atributo</text>
+<rect x="650" y="66" width="290" height="300" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="795" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">addEventListener</text>
+<rect x="662" y="114" width="266" height="38" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="795" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#1f2937" xml:space="preserve">boton.addEventListener('click', pedir)</text>
+<text x="674" y="190" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">•  varios manejadores</text>
+<text x="674" y="228" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  opciones: once, capture, passive</text>
+<text x="674" y="266" text-anchor="start" font-size="14" font-weight="400" fill="#1f2937">•  removeEventListener</text>
+<text x="674" y="304" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">•  recomendado</text>
+<rect x="40" y="386" width="880" height="50" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="416.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Con addEventListener los manejadores se acumulan; con onclick, el último reemplaza al anterior.</text>
+</svg>

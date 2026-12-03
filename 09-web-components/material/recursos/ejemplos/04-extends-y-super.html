@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 04 — extends y super() | Café Aroma</title>
+  </head>
+  <body>
+    <p>Esta página solo usa la consola.</p>
+
+    <script>
+      class Producto {
+        constructor(nombre, precio) {
+          this.nombre = nombre;
+          this.precio = precio;
+        }
+
+        descripcion() {
+          return this.nombre + ' a $' + this.precio;
+        }
+      }
+
+      class Bebida extends Producto {
+        constructor(nombre, precio, tamanio) {
+          super(nombre, precio);
+          this.tamanio = tamanio;
+        }
+
+        descripcion() {
+          return super.descripcion() + ' (' + this.tamanio + ')';
+        }
+      }
+
+      const cafe = new Bebida('Café', 4.5, 'grande');
+      console.log(cafe.descripcion());
+      console.log('cafe instanceof Bebida: ' + (cafe instanceof Bebida));
+      console.log('cafe instanceof Producto: ' + (cafe instanceof Producto));
+    </script>
+  </body>
+</html>

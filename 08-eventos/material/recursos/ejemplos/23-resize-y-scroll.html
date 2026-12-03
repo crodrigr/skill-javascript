@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 23 — Eventos de la ventana: resize y scroll | Café Aroma</title>
+  </head>
+  <body>
+    <p id="info">Sin cambios</p>
+
+    <script>
+      const info = document.getElementById('info');
+      let avisos = 0;
+
+      window.addEventListener('resize', () => {
+        avisos = avisos + 1;
+        info.textContent = 'Cambió el tamaño (' + avisos + ' avisos)';
+        console.log('resize → ' + info.textContent);
+      });
+
+      window.addEventListener('scroll', () => {
+        console.log('scroll → scrollY es un número: ' + (typeof window.scrollY === 'number'));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Eventos y retargeting en la sombra</title>
+<desc id="d">Un clic en el botón dentro de la sombra. Dentro de la sombra, event.target es el botón. Desde afuera, en document, event.target es el anfitrión tarjeta-producto, porque el navegador reapunta el destino. composedPath muestra el camino completo: botón, raíz de la sombra, anfitrión, body, html, document y window. A la derecha, una tabla: un evento propio necesita bubbles para subir y composed para cruzar la sombra.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="458" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Lo que ve cada oyente</text>
+<rect x="30" y="60" width="430" height="290" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="245" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Un clic en el botón de la sombra</text>
+<rect x="60" y="110" width="370" height="110" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="74" y="134" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">&lt;tarjeta-producto&gt; (anfitrión)</text>
+<rect x="84" y="146" width="322" height="62" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="98" y="170" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="400" fill="#1f2937" xml:space="preserve">#shadow-root</text>
+<rect x="98" y="178" width="120" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="158" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">&lt;button&gt;</text>
+<rect x="60" y="240" width="370" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="76" y="264" text-anchor="start" font-size="13" font-weight="700" fill="#1f2937">Dentro de la sombra</text>
+<text x="418" y="264" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="400" fill="#1f2937" xml:space="preserve">target: &lt;button&gt;</text>
+<rect x="60" y="286" width="370" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="76" y="310" text-anchor="start" font-size="13" font-weight="700" fill="#1f2937">Afuera (document)</text>
+<text x="418" y="310" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11" font-weight="400" fill="#1f2937" xml:space="preserve">target: &lt;tarjeta-producto&gt;</text>
+<text x="60" y="338" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#1f2937" xml:space="preserve">composedPath(): button &gt; #shadow-root &gt; host &gt; body &gt; … &gt; window</text>
+<rect x="490" y="60" width="440" height="290" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="710" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Evento propio: ¿llega afuera?</text>
+<rect x="506" y="108" width="408" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="548" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">bubbles</text>
+<text x="624" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">composed</text>
+<text x="698" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">raíz</text>
+<text x="782" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">anfitrión</text>
+<text x="866" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">document</text>
+<text x="548" y="168" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">sí</text>
+<text x="624" y="168" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">no</text>
+<text x="698" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">sí</text>
+<text x="782" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="866" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="548" y="206" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">sí</text>
+<text x="624" y="206" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">sí</text>
+<text x="698" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">sí</text>
+<text x="782" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">sí</text>
+<text x="866" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">sí</text>
+<text x="548" y="244" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">no</text>
+<text x="624" y="244" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">sí</text>
+<text x="698" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="782" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">sí</text>
+<text x="866" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="548" y="282" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">no</text>
+<text x="624" y="282" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">no</text>
+<text x="698" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="782" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="866" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">no</text>
+<text x="710" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">Para avisar a la página: bubbles: true y composed: true.</text>
+<rect x="40" y="372" width="880" height="62" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Los eventos del navegador (click, keydown) ya son composed; los eventos propios no.</text>
+<text x="480" y="416" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2937">Afuera, event.target es siempre el anfitrión: la estructura interna queda oculta.</text>
+</svg>

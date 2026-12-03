@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 15 — target y currentTarget con elementos anidados | Café Aroma</title>
+  </head>
+  <body>
+    <ul id="menu">
+      <li id="cafe">Café <button id="pedir-cafe">Pedir</button></li>
+      <li id="te">Té</li>
+    </ul>
+
+    <script>
+      const menu = document.getElementById('menu');
+
+      menu.addEventListener('click', (evento) => {
+        console.log('target: ' + evento.target.id + ' (' + evento.target.tagName + ')');
+        console.log('currentTarget: ' + evento.currentTarget.id);
+        console.log('target es currentTarget: ' + (evento.target === evento.currentTarget));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 32 — Las fases de un evento: captura, destino y burbujeo | Café Aroma</title>
+  </head>
+  <body>
+    <div id="a">
+      <div id="b">
+        <button id="c">Pedir</button>
+      </div>
+    </div>
+
+    <script>
+      const nombres = ['', 'captura', 'destino', 'burbujeo'];
+
+      function escuchar(id, captura) {
+        document.getElementById(id).addEventListener('click', (e) => {
+          console.log(id + ' ' + (captura ? '(capture)' : '(normal)') + ' → fase ' + e.eventPhase + ': ' + nombres[e.eventPhase]);
+        }, captura);
+      }
+
+      escuchar('a', false);
+      escuchar('b', false);
+      escuchar('c', false);
+      escuchar('a', true);
+      escuchar('b', true);
+    </script>
+  </body>
+</html>

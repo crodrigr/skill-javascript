@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 08 — addEventListener: varios manejadores | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      function contar() {
+        console.log('contar: sumo un pedido');
+      }
+
+      pedir.addEventListener('click', contar);
+      pedir.addEventListener('click', () => console.log('avisar: se pidió un café'));
+      pedir.addEventListener('click', contar);
+
+      console.log('Tres registros hechos, dos manejadores distintos');
+    </script>
+  </body>
+</html>

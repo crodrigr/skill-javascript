@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 02 — Repaso mínimo de clases | Café Aroma</title>
+  </head>
+  <body>
+    <p>Esta página solo usa la consola.</p>
+
+    <script>
+      class Producto {
+        constructor(nombre, precio) {
+          this.nombre = nombre;
+          this.precio = precio;
+        }
+
+        descripcion() {
+          return this.nombre + ' a $' + this.precio;
+        }
+      }
+
+      const cafe = new Producto('Café', 4.5);
+      const te = new Producto('Té', 3.2);
+
+      console.log(cafe.descripcion());
+      console.log(te.descripcion());
+      console.log('typeof Producto: ' + typeof Producto);
+      console.log('cafe instanceof Producto: ' + (cafe instanceof Producto));
+      console.log('Son objetos distintos: ' + (cafe !== te));
+    </script>
+  </body>
+</html>

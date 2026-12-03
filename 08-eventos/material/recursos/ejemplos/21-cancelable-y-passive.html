@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 21 — Eventos no cancelables y listeners pasivos | Café Aroma</title>
+  </head>
+  <body>
+    <div id="zona">Zona</div>
+
+    <script>
+      const zona = document.getElementById('zona');
+
+      zona.addEventListener('prueba', (e) => e.preventDefault());
+
+      const cancelable = new Event('prueba', { cancelable: true });
+      zona.dispatchEvent(cancelable);
+      console.log('Evento cancelable → defaultPrevented: ' + cancelable.defaultPrevented);
+
+      const fijo = new Event('prueba', { cancelable: false });
+      zona.dispatchEvent(fijo);
+      console.log('Evento NO cancelable → defaultPrevented: ' + fijo.defaultPrevented);
+
+      zona.addEventListener('rueda', (e) => e.preventDefault(), { passive: true });
+      const rueda = new Event('rueda', { cancelable: true });
+      zona.dispatchEvent(rueda);
+      console.log('Listener pasivo → defaultPrevented: ' + rueda.defaultPrevented);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 01 — Qué es un Web Component | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto>Café</tarjeta-producto>
+
+    <script>
+      const plantilla = document.createElement('template');
+      plantilla.innerHTML = '<style>p { font-weight: bold; }</style><p><slot></slot></p>';
+
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).append(plantilla.content.cloneNode(true));
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const tarjeta = document.querySelector('tarjeta-producto');
+      console.log('1. Custom Element registrado: ' + (customElements.get('tarjeta-producto') === TarjetaProducto));
+      console.log('2. Shadow DOM, modo: ' + tarjeta.shadowRoot.mode);
+      console.log('3. Hijos copiados de la plantilla: ' + tarjeta.shadowRoot.children.length);
+      console.log('4. El texto «Café» sigue en el HTML: ' + tarjeta.textContent);
+    </script>
+  </body>
+</html>

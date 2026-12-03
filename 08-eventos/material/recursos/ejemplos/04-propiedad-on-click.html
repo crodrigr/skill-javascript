@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 04 — La propiedad onclick: un solo manejador | Café Aroma</title>
+  </head>
+  <body>
+    <button id="pedir">Pedir</button>
+
+    <script>
+      const pedir = document.getElementById('pedir');
+
+      pedir.onclick = () => console.log('Primer manejador');
+      pedir.onclick = () => console.log('Segundo manejador');
+      console.log('Tipo de la propiedad: ' + typeof pedir.onclick);
+
+      function saludar() {
+        console.log('Hola desde saludar');
+      }
+
+      pedir.onclick = saludar();
+      console.log('Después de asignar saludar(): ' + pedir.onclick);
+    </script>
+  </body>
+</html>

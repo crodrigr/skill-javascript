@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 35 — Lista del menú que emite eventos | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <lista-menu id="lista"></lista-menu>
+
+    <script>
+      const productos = [
+        { nombre: 'Café', precio: 4.5 },
+        { nombre: 'Té', precio: 3.2 },
+        { nombre: 'Galleta', precio: 1.8 },
+        { nombre: 'Medialuna', precio: 2.2 }
+      ];
+
+      class ListaMenu extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' });
+          this._productos = [];
+          this.shadowRoot.addEventListener('click', (e) => {
+            const boton = e.target.closest('.pedir');
+            if (boton === null) {
+              return;
+            }
+            const tarjeta = boton.closest('.tarjeta');
+            this.dispatchEvent(new CustomEvent('producto-agregado', {
+              detail: { nombre: tarjeta.dataset.nombre, precio: Number(tarjeta.dataset.precio) },
+              bubbles: true,
+              composed: true
+            }));
+          });
+        }
+
+        set productos(valor) {
+          this._productos = valor;
+          const tarjetas = [];
+          for (const producto of valor) {
+            const copia = document.getElementById('tpl-tarjeta').content.cloneNode(true);
+            copia.querySelector('.nombre').textContent = producto.nombre;
+            copia.querySelector('.precio').textContent = '$' + producto.precio;
+            copia.querySelector('.tarjeta').dataset.nombre = producto.nombre;
+            copia.querySelector('.tarjeta').dataset.precio = producto.precio;
+            tarjetas.push(copia);
+          }
+          this.shadowRoot.replaceChildren(...tarjetas);
+        }
+      }
+
+      customElements.define('lista-menu', ListaMenu);
+
+      const lista = document.getElementById('lista');
+      lista.productos = productos;
+      console.log('Tarjetas dibujadas: ' + lista.shadowRoot.children.length);
+
+      document.addEventListener('producto-agregado', (e) => {
+        console.log('La página recibió: ' + e.detail.nombre + ' a $' + e.detail.precio + ' (target: ' + e.target.id + ')');
+      });
+    </script>
+  </body>
+</html>

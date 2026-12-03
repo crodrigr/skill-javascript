@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 21 — attachShadow en un elemento que no admite sombra | Café Aroma</title>
+  </head>
+  <body>
+    <!-- errores-a-proposito: esta página falla a propósito; mirá el error en la consola (F12) -->
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      const campo = document.createElement('input');
+      console.log('Antes de crear la sombra');
+      campo.attachShadow({ mode: 'open' });
+      console.log('Esta línea no se ejecuta');
+    </script>
+  </body>
+</html>

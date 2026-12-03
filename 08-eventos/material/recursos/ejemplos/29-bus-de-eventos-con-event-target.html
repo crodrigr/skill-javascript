@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 29 — Un emisor propio con EventTarget | Café Aroma</title>
+  </head>
+  <body>
+    <p>Sin elementos: el emisor es un objeto.</p>
+
+    <script>
+      const tienda = new EventTarget();
+      const carrito = [];
+
+      tienda.addEventListener('producto-agregado', (e) => {
+        carrito.push(e.detail.nombre);
+        console.log('Carrito: ' + carrito.join(', '));
+      });
+      tienda.addEventListener('producto-agregado', (e) => {
+        console.log('Cocina avisada: preparar ' + e.detail.nombre);
+      });
+
+      function agregar(nombre) {
+        tienda.dispatchEvent(new CustomEvent('producto-agregado', { detail: { nombre: nombre } }));
+      }
+
+      agregar('Café');
+      agregar('Té');
+    </script>
+  </body>
+</html>

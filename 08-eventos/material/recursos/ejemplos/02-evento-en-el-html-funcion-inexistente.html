@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 02 — Una función que no existe | Café Aroma</title>
+  </head>
+  <body>
+    <!-- errores-a-proposito: esta página falla a propósito; mirá el error en la consola (F12) -->
+    <button id="b1" onclick="pedir('Café')">Pedir café</button>
+    <button id="b2" onclick="pedir('Té')">Pedir té</button>
+
+    <script>
+      console.log('Antes de hacer clic: acá nunca se declaró la función pedir');
+      document.getElementById('b1').click();
+      console.log('Esta línea sí se ejecuta: un error en un manejador no corta el programa');
+    </script>
+  </body>
+</html>

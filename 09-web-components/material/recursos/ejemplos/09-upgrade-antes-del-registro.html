@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 09 — Elementos que existen antes de registrar la clase (upgrade) | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="en-html" nombre="Café"></tarjeta-producto>
+    <div id="menu"></div>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          console.log('  constructor (nombre: ' + this.getAttribute('nombre') + ')');
+        }
+
+        connectedCallback() {
+          console.log('  connectedCallback (nombre: ' + this.getAttribute('nombre') + ')');
+        }
+      }
+
+      const enHtml = document.getElementById('en-html');
+      const previo = document.createElement('tarjeta-producto');
+      previo.setAttribute('nombre', 'Té');
+      document.getElementById('menu').append(previo);
+
+      console.log('Antes de registrar:');
+      console.log('  en el HTML → :defined ' + enHtml.matches(':defined') + ', es TarjetaProducto: false');
+      console.log('  creado y agregado → :defined ' + previo.matches(':defined'));
+
+      console.log('Registrando...');
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      console.log('Después de registrar:');
+      console.log('  en el HTML → :defined ' + enHtml.matches(':defined') + ', instancia de la clase: ' + (enHtml instanceof TarjetaProducto));
+      console.log('  creado y agregado → :defined ' + previo.matches(':defined') + ', instancia de la clase: ' + (previo instanceof TarjetaProducto));
+    </script>
+  </body>
+</html>

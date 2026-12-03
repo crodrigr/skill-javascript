@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 33 — Datos como texto, nunca como HTML | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button class="pedir">Pedir</button>
+      </article>
+    </template>
+    <div id="seguro"></div>
+    <div id="inseguro"></div>
+
+    <script>
+      const malicioso = { nombre: 'Té <b>verde</b> <img src="img/no-existe.png" onerror="window.hackeado = true">', precio: 3.2 };
+
+      function crearTarjeta(producto) {
+        const copia = document.getElementById('tpl-tarjeta').content.cloneNode(true);
+        copia.querySelector('.nombre').textContent = producto.nombre;
+        copia.querySelector('.precio').textContent = '$' + producto.precio;
+        return copia;
+      }
+
+      document.getElementById('seguro').append(crearTarjeta(malicioso));
+      const nombre = document.getElementById('seguro').querySelector('.nombre');
+      console.log('Con textContent → elementos dentro del nombre: ' + nombre.children.length);
+      console.log('Se ve como texto: ' + nombre.textContent);
+
+      setTimeout(() => {
+        console.log('¿Se ejecutó el código? ' + (window.hackeado === true));
+        const inseguro = document.getElementById('inseguro');
+        inseguro.innerHTML = '<h3 class="nombre">' + malicioso.nombre + '</h3>';
+        console.log('Con innerHTML → elementos dentro del nombre: ' + inseguro.querySelector('.nombre').children.length);
+        setTimeout(() => {
+          console.log('¿Se ejecutó el código? ' + (window.hackeado === true));
+        }, 200);
+      }, 200);
+    </script>
+  </body>
+</html>

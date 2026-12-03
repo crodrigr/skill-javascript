@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 23 — Retargeting y composedPath() | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-abierta id="a"></tarjeta-abierta>
+    <tarjeta-cerrada id="c"></tarjeta-cerrada>
+
+    <script>
+      class TarjetaAbierta extends HTMLElement {
+        constructor() {
+          super();
+          const raiz = this.attachShadow({ mode: 'open' });
+          raiz.innerHTML = '<button id="pedir">Pedir</button>';
+          raiz.addEventListener('click', (e) => console.log('  dentro → target: ' + e.target.id));
+        }
+      }
+
+      class TarjetaCerrada extends HTMLElement {
+        constructor() {
+          super();
+          this.raiz = this.attachShadow({ mode: 'closed' });
+          this.raiz.innerHTML = '<button id="pedir">Pedir</button>';
+        }
+
+        pulsar() {
+          this.raiz.getElementById('pedir').click();
+        }
+      }
+
+      customElements.define('tarjeta-abierta', TarjetaAbierta);
+      customElements.define('tarjeta-cerrada', TarjetaCerrada);
+
+      document.addEventListener('click', (e) => {
+        const nombres = [];
+        for (const nodo of e.composedPath()) {
+          nombres.push(nodo === window ? 'window' : nodo.nodeName.toLowerCase());
+        }
+        console.log('  fuera → target: ' + e.target.localName + ' #' + e.target.id);
+        console.log('  fuera → composedPath: ' + nombres.join(' > '));
+      });
+    </script>
+  </body>
+</html>

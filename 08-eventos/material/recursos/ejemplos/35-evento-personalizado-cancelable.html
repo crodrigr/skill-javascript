@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 35 — Un evento personalizado cancelable | Café Aroma</title>
+  </head>
+  <body>
+    <section id="carrito"><p>Carrito de la tienda</p></section>
+
+    <script>
+      const carrito = document.getElementById('carrito');
+
+      carrito.addEventListener('producto-quitado', (e) => {
+        if (e.detail.nombre === 'Café') {
+          e.preventDefault();
+          console.log('Regla: el café de la promoción no se puede quitar');
+        }
+      });
+
+      function quitar(nombre) {
+        const evento = new CustomEvent('producto-quitado', { detail: { nombre: nombre }, cancelable: true });
+        const seguir = carrito.dispatchEvent(evento);
+        console.log(seguir ? 'Quitado: ' + nombre : 'Cancelado: ' + nombre + ' se queda');
+      }
+
+      quitar('Té');
+      quitar('Café');
+    </script>
+  </body>
+</html>

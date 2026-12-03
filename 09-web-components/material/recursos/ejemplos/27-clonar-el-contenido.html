@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 27 — Clonar el contenido: cloneNode(true) frente a mover | Café Aroma</title>
+  </head>
+  <body>
+    <template id="tp"><p class="item">Café</p></template>
+    <div id="lista"></div>
+
+    <script>
+      const tp = document.getElementById('tp');
+      const lista = document.getElementById('lista');
+
+      console.log('Hijos de la plantilla al empezar: ' + tp.content.children.length);
+
+      const clon1 = tp.content.cloneNode(true);
+      console.log('El clon es un: ' + clon1.constructor.name + ' con ' + clon1.children.length + ' hijo');
+      lista.append(clon1);
+      lista.append(tp.content.cloneNode(true));
+      console.log('Con clones → plantilla: ' + tp.content.children.length + ', lista: ' + lista.children.length);
+
+      lista.append(tp.content);
+      console.log('Sin clonar → plantilla: ' + tp.content.children.length + ', lista: ' + lista.children.length);
+
+      lista.append(tp.content.cloneNode(true));
+      console.log('Un clon de la plantilla vacía → lista: ' + lista.children.length);
+      console.log('Los clones son distintos: ' + (lista.children[0] !== lista.children[1]));
+    </script>
+  </body>
+</html>

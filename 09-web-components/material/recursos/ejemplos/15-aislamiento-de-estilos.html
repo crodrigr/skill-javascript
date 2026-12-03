@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 15 — El aislamiento de estilos | Café Aroma</title>
+    <style>
+      p { color: rgb(255, 0, 0); }
+    </style>
+  </head>
+  <body>
+    <p id="fuera">Párrafo de la página</p>
+    <tarjeta-sombra id="con"></tarjeta-sombra>
+    <tarjeta-plana id="sin"></tarjeta-plana>
+
+    <script>
+      class TarjetaSombra extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<style>p { color: rgb(0, 128, 0); }</style><p id="dentro">Párrafo de la sombra</p>';
+        }
+      }
+
+      class TarjetaPlana extends HTMLElement {
+        connectedCallback() {
+          const p = document.createElement('p');
+          p.id = 'plano';
+          p.textContent = 'Párrafo sin sombra';
+          this.append(p);
+        }
+      }
+
+      customElements.define('tarjeta-sombra', TarjetaSombra);
+      customElements.define('tarjeta-plana', TarjetaPlana);
+
+      function color(elemento) {
+        return getComputedStyle(elemento).color;
+      }
+
+      console.log('Párrafo de la página: ' + color(document.getElementById('fuera')));
+      console.log('Párrafo SIN sombra: ' + color(document.getElementById('plano')));
+      console.log('Párrafo DENTRO de la sombra: ' + color(document.getElementById('con').shadowRoot.getElementById('dentro')));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 06 — El nombre del componente lleva un guion | Café Aroma</title>
+  </head>
+  <body>
+    <mi-tarjeta></mi-tarjeta>
+
+    <script>
+      class MiTarjeta extends HTMLElement {}
+
+      customElements.define('mi-tarjeta', MiTarjeta);
+      console.log('mi-tarjeta registrada: ' + (customElements.get('mi-tarjeta') === MiTarjeta));
+      console.log('tarjeta (sin guion) registrada: ' + customElements.get('tarjeta'));
+      console.log('Nombres válidos: mi-tarjeta, tarjeta-producto, x-1. Inválidos: tarjeta, Mi-Tarjeta, mi_tarjeta');
+    </script>
+  </body>
+</html>

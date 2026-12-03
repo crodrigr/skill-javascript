@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 17 — Seleccionar y modificar dentro de la sombra | Café Aroma</title>
+  </head>
+  <body>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<h3 class="nombre"></h3><p class="precio"></p><button>Pedir</button>';
+        }
+
+        mostrar(nombre, precio) {
+          const raiz = this.shadowRoot;
+          raiz.querySelector('.nombre').textContent = nombre;
+          raiz.querySelector('.precio').textContent = '$' + precio;
+          raiz.querySelector('.precio').classList.toggle('barato', precio < 3);
+          const boton = raiz.querySelector('button');
+          boton.disabled = precio > 4;
+          return raiz.querySelectorAll('[class]').length;
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      console.log('Elementos con clase: ' + t.mostrar('Café', 4.5));
+      console.log(t.shadowRoot.querySelector('.nombre').outerHTML);
+      console.log(t.shadowRoot.querySelector('.precio').outerHTML);
+      console.log('Botón desactivado: ' + t.shadowRoot.querySelector('button').disabled);
+      t.mostrar('Galleta', 1.8);
+      console.log(t.shadowRoot.querySelector('.precio').outerHTML);
+      console.log('Botón desactivado: ' + t.shadowRoot.querySelector('button').disabled);
+      const extra = document.createElement('small');
+      extra.textContent = 'Nuevo';
+      t.shadowRoot.append(extra);
+      console.log('Hijos de la sombra: ' + t.shadowRoot.children.length);
+    </script>
+  </body>
+</html>

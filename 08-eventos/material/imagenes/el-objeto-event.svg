@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">El objeto event y la diferencia entre target y currentTarget</title>
+<desc id="d">A la izquierda, el objeto event con sus propiedades: type, target, currentTarget, bubbles, cancelable, defaultPrevented e isTrusted. A la derecha, una lista ul con un manejador que contiene un botón: un clic en el botón da target igual al botón y currentTarget igual a la lista, porque la lista es quien tiene el manejador.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="498" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Lo que el navegador entrega al manejador</text>
+<rect x="30" y="60" width="400" height="330" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="230" y="90" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700" fill="#1f2937" xml:space="preserve">evento</text>
+<text x="48" y="128" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">type</text>
+<text x="200" y="128" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">qué ocurrió: "click"</text>
+<text x="48" y="166" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">target</text>
+<text x="200" y="166" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">dónde ocurrió</text>
+<text x="48" y="204" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">currentTarget</text>
+<text x="200" y="204" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">quién tiene el manejador</text>
+<text x="48" y="242" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">bubbles</text>
+<text x="200" y="242" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">¿sube a los ancestros?</text>
+<text x="48" y="280" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">cancelable</text>
+<text x="200" y="280" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">¿se puede cancelar?</text>
+<text x="48" y="318" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">defaultPrevented</text>
+<text x="200" y="318" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">¿ya se canceló?</text>
+<text x="48" y="356" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">isTrusted</text>
+<text x="200" y="356" text-anchor="start" font-size="12" font-weight="400" fill="#64748b">false si lo emitió el código</text>
+<rect x="470" y="60" width="460" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="700" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Un clic en el botón de Café</text>
+<rect x="490" y="106" width="420" height="200" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="506" y="130" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">&lt;ul id="menu"&gt;   ← manejador acá</text>
+<rect x="510" y="148" width="380" height="134" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+<text x="526" y="172" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="400" fill="#1f2937" xml:space="preserve">&lt;li id="cafe"&gt;</text>
+<rect x="530" y="190" width="340" height="76" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="546" y="216" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">&lt;button id="pedir-cafe"&gt;</text>
+<text x="700" y="248" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">el clic ocurrió acá</text>
+<text x="490" y="336" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">evento.target        → #pedir-cafe</text>
+<text x="490" y="362" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2937" xml:space="preserve">evento.currentTarget → #menu</text>
+<rect x="40" y="410" width="880" height="62" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="434" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">target: donde ocurrió. currentTarget: quién escucha.</text>
+<text x="480" y="454" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2937">Solo coinciden cuando el manejador está en el propio elemento donde ocurrió.</text>
+</svg>

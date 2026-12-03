@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 36 — Panel de pedidos con eventos propios: integrador de la sesión 3 | Café Aroma</title>
+  </head>
+  <body>
+    <section id="panel">
+      <ul id="menu">
+        <li>Café <button class="pedir" data-nombre="Café" data-precio="4.5">Pedir</button></li>
+        <li>Té <button class="pedir" data-nombre="Té" data-precio="3.2">Pedir</button></li>
+        <li>Galleta <button class="pedir" data-nombre="Galleta" data-precio="1.8">Pedir</button></li>
+      </ul>
+      <ul id="carrito"></ul>
+      <p>Total: $<span id="total">0</span></p>
+      <p id="aviso"></p>
+    </section>
+
+    <script>
+      const panel = document.getElementById('panel');
+      const menu = document.getElementById('menu');
+      const carrito = document.getElementById('carrito');
+      const total = document.getElementById('total');
+      const aviso = document.getElementById('aviso');
+
+      function emitir(tipo, detalle, cancelable) {
+        return panel.dispatchEvent(new CustomEvent(tipo, { detail: detalle, bubbles: true, cancelable: cancelable === true }));
+      }
+
+      function recalcular() {
+        let suma = 0;
+        for (const fila of carrito.children) {
+          suma = suma + Number(fila.dataset.precio);
+        }
+        total.textContent = Math.round(suma * 100) / 100;
+      }
+
+      menu.addEventListener('click', (e) => {
+        const boton = e.target.closest('.pedir');
+        if (boton !== null) {
+          emitir('producto-agregado', { nombre: boton.dataset.nombre, precio: Number(boton.dataset.precio) });
+        }
+      });
+
+      carrito.addEventListener('click', (e) => {
+        const boton = e.target.closest('.quitar');
+        if (boton !== null) {
+          const fila = boton.closest('li');
+          if (emitir('producto-quitado', { nombre: fila.dataset.nombre }, true)) {
+            fila.remove();
+            recalcular();
+            if (carrito.children.length === 0) {
+              emitir('carrito-vacio', null);
+            }
+          }
+        }
+      });
+
+      panel.addEventListener('producto-agregado', (e) => {
+        const fila = document.createElement('li');
+        fila.dataset.nombre = e.detail.nombre;
+        fila.dataset.precio = e.detail.precio;
+        fila.innerHTML = e.detail.nombre + ' $' + e.detail.precio + ' <button class="quitar">Quitar</button>';
+        carrito.append(fila);
+        recalcular();
+        emitir('aviso', { texto: e.detail.nombre + ' agregado' });
+      });
+
+      panel.addEventListener('producto-quitado', (e) => {
+        if (e.detail.nombre === 'Galleta') {
+          e.preventDefault();
+          emitir('aviso', { texto: 'La galleta es un regalo: no se quita' });
+        }
+      });
+
+      panel.addEventListener('carrito-vacio', () => emitir('aviso', { texto: 'Carrito vacío' }));
+
+      panel.addEventListener('aviso', (e) => {
+        aviso.textContent = e.detail.texto;
+        console.log('Aviso: ' + e.detail.texto + ' | total $' + total.textContent);
+      });
+
+      panel.addEventListener('aviso', () => console.log('Primer aviso de la sesión'), { once: true });
+    </script>
+  </body>
+</html>

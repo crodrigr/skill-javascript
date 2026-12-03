@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 16 — Los selectores no atraviesan la sombra | Café Aroma</title>
+  </head>
+  <body>
+    <p class="precio">Precio de la página</p>
+    <tarjeta-producto id="t"></tarjeta-producto>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<p class="precio" id="interno">Precio de la sombra</p>';
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const t = document.getElementById('t');
+      console.log('document.querySelectorAll(".precio"): ' + document.querySelectorAll('.precio').length);
+      console.log('document.getElementById("interno"): ' + document.getElementById('interno'));
+      console.log('document.querySelector("tarjeta-producto .precio"): ' + document.querySelector('tarjeta-producto .precio'));
+      console.log('t.shadowRoot.querySelectorAll(".precio"): ' + t.shadowRoot.querySelectorAll('.precio').length);
+      console.log('t.shadowRoot.getElementById("interno"): ' + t.shadowRoot.getElementById('interno').textContent);
+      console.log('t.querySelector(".precio"): ' + t.querySelector('.precio'));
+    </script>
+  </body>
+</html>

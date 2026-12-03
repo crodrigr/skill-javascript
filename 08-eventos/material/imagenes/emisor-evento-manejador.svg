@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Emisor, evento y manejador</title>
+<desc id="d">Tres piezas conectadas. El emisor, por ejemplo un botón, es donde ocurre algo. El evento es el objeto que el navegador crea con los datos de lo ocurrido: tipo, destino y posición. El manejador es la función que se ejecuta con el evento como parámetro. addEventListener registra el manejador antes de que ocurra nada.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="958" height="398" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Algo ocurre → el navegador avisa → se ejecuta el manejador</text>
+<rect x="30" y="70" width="280" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="170" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Emisor</text>
+<text x="170" y="126" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">donde ocurre</text>
+<text x="170" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">&lt;button id="pedir"&gt;</text>
+<text x="170" y="214" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">la persona hace clic</text>
+<path d="M 312 165 L 336 165" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="340" y="70" width="280" height="190" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="480" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Evento</text>
+<text x="480" y="126" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">el aviso (un objeto)</text>
+<text x="480" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">evento.type = 'click'</text>
+<text x="480" y="214" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">evento.target = el botón</text>
+<path d="M 622 165 L 646 165" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="650" y="70" width="280" height="190" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="790" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Manejador</text>
+<text x="790" y="126" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">la función que responde</text>
+<text x="790" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1f2937" xml:space="preserve">function avisar(evento) {…}</text>
+<text x="790" y="214" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2937">se ejecuta con el evento</text>
+<text x="480" y="296" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" xml:space="preserve">boton.addEventListener('click', avisar)</text>
+<text x="480" y="318" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">se registra ANTES: «cuando ocurra un click en este botón, ejecutá avisar»</text>
+<rect x="40" y="336" width="880" height="44" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="480" y="363.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Se pasa avisar, sin paréntesis: se entrega la función, no se ejecuta.</text>
+</svg>

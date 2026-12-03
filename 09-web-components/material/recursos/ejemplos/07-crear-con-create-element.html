@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo 07 — Crear un componente desde JavaScript | Café Aroma</title>
+  </head>
+  <body>
+    <div id="menu"></div>
+
+    <script>
+      class TarjetaProducto extends HTMLElement {
+        connectedCallback() {
+          this.textContent = this.getAttribute('nombre');
+        }
+      }
+
+      customElements.define('tarjeta-producto', TarjetaProducto);
+
+      const menu = document.getElementById('menu');
+
+      const a = document.createElement('tarjeta-producto');
+      a.setAttribute('nombre', 'Café');
+      console.log('a antes de agregar → conectado: ' + a.isConnected + ', texto: "' + a.textContent + '"');
+      menu.append(a);
+      console.log('a después de agregar → conectado: ' + a.isConnected + ', texto: "' + a.textContent + '"');
+
+      const b = new TarjetaProducto();
+      b.setAttribute('nombre', 'Té');
+      menu.append(b);
+      console.log('b (con new) → ' + b.outerHTML);
+      console.log('Tarjetas en el menú: ' + menu.children.length);
+    </script>
+  </body>
+</html>
