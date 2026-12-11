@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callback vs Promesa vs async/await</title>
+  <style>
+    :root { --azul: #2563eb; --verde: #16a34a; --naranja: #ea580c; --morado: #7c3aed; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #222; line-height: 1.6; }
+    .contenedor { max-width: 1000px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: 30px; }
+    h2 { margin-top: 0; }
+    h3 { margin: 22px 0 6px; font-size: 17px; }
+    .subtitulo { color: #555; margin-top: 0; font-size: 17px; }
+    nav { background: #fff; border-radius: 10px; padding: 12px 18px; margin: 18px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    nav a { margin-right: 14px; color: var(--azul); text-decoration: none; font-weight: 600; }
+    section { background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 24px;
+              box-shadow: 0 1px 3px rgba(0,0,0,.1); border-top: 6px solid #999; }
+    section.intro { border-top-color: #444; }
+    section.callback { border-top-color: var(--naranja); }
+    section.promesa { border-top-color: var(--azul); }
+    section.async { border-top-color: var(--verde); }
+    section.resumen { border-top-color: var(--morado); }
+    .numero { display: inline-block; width: 34px; height: 34px; border-radius: 50%; color: #fff; text-align: center;
+              line-height: 34px; font-weight: bold; margin-right: 8px; }
+    .callback .numero { background: var(--naranja); }
+    .promesa .numero { background: var(--azul); }
+    .async .numero { background: var(--verde); }
+    .analogia { background: #fffbeb; border-left: 5px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin: 14px 0; }
+    .clave { background: #eff6ff; border-left: 5px solid var(--azul); padding: 12px 16px; border-radius: 6px; margin: 14px 0; }
+    .cuidado { background: #fef2f2; border-left: 5px solid #dc2626; padding: 12px 16px; border-radius: 6px; margin: 14px 0; }
+    .pros-contras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pros, .contras { padding: 10px 16px; border-radius: 8px; }
+    .pros { background: #f0fdf4; } .contras { background: #fef2f2; }
+    .pros ul, .contras ul { margin: 6px 0 0; padding-left: 20px; }
+    pre { background: #1e1e1e; color: #e6e6e6; padding: 14px; border-radius: 8px; font-size: 13.5px; overflow-x: auto; line-height: 1.5; }
+    pre .c { color: #8b949e; font-style: italic; }   /* comentario */
+    pre .k { color: #ff7b72; }                       /* palabra clave */
+    pre .s { color: #a5d6ff; }                       /* string */
+    code { background: #eef0f3; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+    pre code { background: none; padding: 0; }
+    ol.pasos li { margin-bottom: 6px; }
+    .controles { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 16px 0 10px; }
+    button, select { padding: 9px 16px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; cursor: pointer; }
+    button { color: #fff; border: none; font-weight: 600; }
+    .callback button { background: var(--naranja); }
+    .promesa button { background: var(--azul); }
+    .async button { background: var(--verde); }
+    button.secundario { background: #555; }
+    button:hover { filter: brightness(1.1); }
+    .panel { background: #111; color: #ddd; font-family: monospace; font-size: 13px; border-radius: 8px;
+             padding: 12px; min-height: 120px; }
+    .panel:empty::before { content: "Pulsa el botón para ver el resultado aquí..."; color: #666; }
+    .linea.ok { color: #7ee787; }
+    .linea.error { color: #ff7b72; }
+    .linea.aviso { color: #e3b341; }
+    .linea.fin { color: #79c0ff; font-weight: bold; }
+    .leyenda { font-size: 13.5px; color: #555; }
+    .leyenda span { margin-right: 12px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    .barra-usuario { position: sticky; top: 0; z-index: 10; background: #222; color: #fff; padding: 10px 24px;
+                     display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .barra-usuario select { padding: 6px 10px; }
+    /* ---- Comparación API real vs simulación ---- */
+    section button.btn-toggle { width: 100%; margin-top: 22px; background: #fff; color: #333; border: 2px dashed #999; font-size: 15px; }
+    section button.btn-toggle:hover { background: #f3f4f6; }
+    .comparacion { border: 2px dashed #bbb; border-top: none; border-radius: 0 0 10px 10px; padding: 18px; background: #fafafa; }
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col h4 { margin: 0 0 6px; padding: 7px 12px; border-radius: 6px; color: #fff; font-size: 15px; }
+    .col.real h4 { background: #0f766e; }
+    .col.sim h4 { background: #9333ea; }
+    .col pre { font-size: 12.5px; margin: 0; }
+    .titulo-panel { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .titulo-panel.real { color: #0f766e; } .titulo-panel.sim { color: #9333ea; }
+    pre mark { background: rgba(250, 204, 21, .25); color: inherit; border-radius: 3px; }
+    p mark { background: #fde68a; }
+    button.btn-limpiar, section button.btn-limpiar { background: #fff; color: #333; border: 1px solid #bbb; font-weight: 600; }
+    button.btn-limpiar:hover { background: #f3f4f6; filter: none; }
+    section button.btn-real { background: #0f766e; }
+    section button.btn-sim { background: #9333ea; }
+    @media (max-width: 700px) { .pros-contras, .dos-columnas { grid-template-columns: 1fr; } section { padding: 18px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Barra fija: el usuario elegido se usa en TODAS las pruebas -->
+  <div class="barra-usuario">
+    <label for="usuario"><strong>Usuario para las pruebas:</strong></label>
+    <select id="usuario">
+      <option value="1">1 - Ana</option>
+      <option value="2">2 - Luis</option>
+      <option value="3">3 - Marta</option>
+      <option value="99">99 - No existe (para ver un error)</option>
+    </select>
+    <button id="btn-todos" class="secundario">▶ Ejecutar las 3 pruebas a la vez</button>
+    <button class="btn-limpiar" data-limpiar="todo">🧹 Limpiar todo</button>
+  </div>
+
+  <div class="contenedor">
+    <h1>Callback, Promesa y async/await</h1>
+    <p class="subtitulo">Tres formas de trabajar con código <b>asíncrono</b> en JavaScript, explicadas paso a paso.</p>
+
+    <nav>
+      <a href="#intro">0. Antes de empezar</a>
+      <a href="#callback">1. Callback</a>
+      <a href="#promesa">2. Promesa</a>
+      <a href="#async">3. async/await</a>
+      <a href="#resumen">Resumen</a>
+    </nav>
+
+    <!-- ============================================================ -->
+    <section class="intro" id="intro">
+      <h2>0. Antes de empezar: ¿qué significa "asíncrono"?</h2>
+
+      <p>Cuando pedimos datos a un servidor, la respuesta <b>no llega al instante</b>: puede tardar milisegundos o segundos.
+         JavaScript <b>no se queda esperando</b> sin hacer nada; sigue ejecutando el resto del código y,
+         <b>cuando llega la respuesta</b>, nos avisa. Eso es <b>programación asíncrona</b>.</p>
+
+      <div class="analogia">
+        🍔 <b>Analogía:</b> en un restaurante de comida rápida haces tu pedido y te dan un número.
+        No te quedas bloqueado en la caja: te sientas, hablas con tus amigos… y cuando tu pedido está listo, te llaman.
+        <br>JavaScript hace lo mismo con las peticiones a un servidor.
+      </div>
+
+      <h3>¿Qué es json-server?</h3>
+      <p>Es una herramienta que convierte un archivo <code>db.json</code> en una <b>API REST falsa</b> en segundos.
+         Así podemos practicar sin construir un backend real. Nuestro archivo tiene tres colecciones:</p>
+      <ul>
+        <li><a href="http://localhost:3000/usuarios" target="_blank"><code>/usuarios</code></a> → lista de usuarios</li>
+        <li><a href="http://localhost:3000/posts" target="_blank"><code>/posts</code></a> → publicaciones (cada una tiene un <code>usuarioId</code>)</li>
+        <li><a href="http://localhost:3000/comentarios" target="_blank"><code>/comentarios</code></a> → comentarios (cada uno tiene un <code>postId</code>)</li>
+      </ul>
+      <p>Haz clic en los enlaces para ver el JSON que devuelve el servidor.</p>
+
+      <h3>¿Y si no tengo servidor? Simular con <code>setTimeout</code></h3>
+      <p><code>setTimeout(funcion, milisegundos)</code> le dice a JavaScript: <i>"ejecuta esta función <b>dentro de X milisegundos</b>"</i>.
+         Mientras tanto, el programa <b>sigue funcionando</b>, igual que cuando esperamos a un servidor.
+         Por eso se usa mucho para <b>simular</b> una API: los datos los guardamos en un arreglo y "fingimos" que la red tarda un poco.</p>
+      <pre><code>console.log(<span class="s">"1. Pido la comida"</span>);
+setTimeout(() =&gt; console.log(<span class="s">"3. ¡Comida lista!"</span>), 2000); <span class="c">// dentro de 2 segundos</span>
+console.log(<span class="s">"2. Me siento a esperar"</span>);
+<span class="c">// Resultado: 1 → 2 → 3   (el 3 no bloquea al 2)</span></code></pre>
+      <div class="controles"><button id="btn-settimeout" class="secundario">▶ Probar este ejemplo</button>
+        <button class="btn-limpiar" data-limpiar="panel-settimeout">🧹 Limpiar</button></div>
+      <div class="panel" id="panel-settimeout"></div>
+      <p>En cada una de las 3 pruebas encontrarás un botón <b>"👁️ Mostrar: API real vs simulación"</b> para ver,
+         <b>lado a lado</b>, el código que llama a json-server y el código equivalente con <code>setTimeout</code>.</p>
+
+      <h3>El ejercicio que vamos a repetir 3 veces</h3>
+      <p>En las tres pruebas resolvemos <b>exactamente el mismo problema</b>, para que puedas comparar el estilo:</p>
+      <ol class="pasos">
+        <li>Pedir un <b>usuario</b> → <code>GET /usuarios/1</code></li>
+        <li>Con su id, pedir <b>sus posts</b> → <code>GET /posts?usuarioId=1</code></li>
+        <li>Con el id del primer post, pedir <b>sus comentarios</b> → <code>GET /comentarios?postId=1</code></li>
+      </ol>
+      <div class="clave">
+        🔑 <b>Lo importante:</b> cada paso <b>necesita el resultado del anterior</b>.
+        No podemos pedir los posts sin saber antes el id del usuario. Por eso hay que "esperar" en orden.
+      </div>
+      <p>⏱️ Para que puedas <b>ver</b> la espera, cada respuesta tiene un retraso artificial de 0,7 segundos.</p>
+      <p>🛠️ Cada línea que ves en los paneles negros la imprime un <code>console.log(...)</code> del código. En la demo usamos <code>log(panel, mensaje)</code>, que hace lo mismo y además lo escribe en el panel; también puedes verlo en la consola del navegador (<b>F12</b> → <i>Console</i>).</p>
+
+      <p class="leyenda"><b>Colores en los paneles de resultado:</b>
+        <span><i class="dot" style="background:#ddd"></i>petición enviada</span>
+        <span><i class="dot" style="background:#7ee787"></i>respuesta correcta</span>
+        <span><i class="dot" style="background:#e3b341"></i>código que NO esperó</span>
+        <span><i class="dot" style="background:#ff7b72"></i>error</span>
+        <span><i class="dot" style="background:#79c0ff"></i>fin</span>
+      </p>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="callback" id="callback">
+      <h2><span class="numero">1</span>Callback</h2>
+
+      <h3>¿Qué es?</h3>
+      <p>Un <b>callback</b> es simplemente <b>una función que le pasamos a otra función</b>, para que la ejecute
+         <b>cuando termine</b> su trabajo. Es la forma más antigua de manejar la asincronía en JavaScript.</p>
+
+      <div class="analogia">
+        📞 <b>Analogía:</b> llamas a una tienda y preguntas si tienen un producto. Te dicen:
+        <i>"Déjame tu número y <b>te devuelvo la llamada</b>"</i>. Tu número de teléfono es el <b>callback</b>:
+        le das a la tienda la forma de avisarte cuando tenga la respuesta. (En inglés, <i>call back</i> = devolver la llamada).
+      </div>
+
+      <h3>¿Cómo se ve en el código?</h3>
+      <pre><code><span class="c">// 1. Definimos una función que recibe la URL y un CALLBACK</span>
+<span class="k">function</span> getConCallback(url, callback) {
+  <span class="k">const</span> xhr = <span class="k">new</span> XMLHttpRequest();
+  xhr.open(<span class="s">"GET"</span>, API + url);
+  xhr.onload = () =&gt; {
+    <span class="k">if</span> (xhr.status === 200) {
+      callback(<span class="k">null</span>, JSON.parse(xhr.responseText)); <span class="c">// ✅ éxito: error = null, datos</span>
+    } <span class="k">else</span> {
+      callback(<span class="k">new</span> Error(<span class="s">"Falló"</span>));                <span class="c">// ❌ error</span>
+    }
+  };
+  xhr.send();
+}
+
+<span class="c">// 2. La usamos: cada paso va DENTRO del anterior</span>
+console.log(<span class="s">"Pidiendo usuario 1..."</span>);
+
+getConCallback(<span class="s">"/usuarios/1"</span>, (err, usuario) =&gt; {
+  <span class="k">if</span> (err) <span class="k">return</span> console.error(err.message);
+  console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+
+  getConCallback(<span class="s">"/posts?usuarioId="</span> + usuario.id, (err, posts) =&gt; {
+    <span class="k">if</span> (err) <span class="k">return</span> console.error(err.message);
+    console.log(<span class="s">"Posts:"</span>, posts.map(p =&gt; p.titulo).join(<span class="s">" | "</span>));
+
+    getConCallback(<span class="s">"/comentarios?postId="</span> + posts[0].id, (err, comentarios) =&gt; {
+      <span class="k">if</span> (err) <span class="k">return</span> console.error(err.message);
+      console.log(<span class="s">"Comentarios:"</span>, comentarios.length);
+      console.log(<span class="s">"Fin"</span>);
+    });
+  });
+});
+
+console.log(<span class="s">"Esta línea se imprime antes de la respuesta (no bloqueante)"</span>); <span class="c">// ⚠️ no espera a nadie</span></code></pre>
+
+      <h3>Explicación paso a paso</h3>
+      <ol class="pasos">
+        <li>Llamamos a <code>getConCallback</code> y le pasamos <b>dos cosas</b>: la URL y una función <code>(err, usuario) =&gt; {...}</code>.</li>
+        <li>La petición sale hacia el servidor y JavaScript <b>sigue de largo</b>: por eso la última línea se imprime antes que todo.</li>
+        <li>Cuando el servidor responde, se ejecuta nuestra función con el <b>usuario</b>.</li>
+        <li>Dentro de ella hacemos la <b>segunda</b> petición (posts), con otro callback… y dentro de ese, la <b>tercera</b>.</li>
+        <li>Por convención, el <b>primer parámetro es el error</b> (<code>err</code>) y el segundo, los datos. Hay que revisar el error <b>en cada nivel</b>.</li>
+      </ol>
+
+      <div class="cuidado">
+        ⚠️ <b>El problema: "Callback Hell" (el infierno de los callbacks).</b>
+        Mira cómo el código se va desplazando hacia la derecha formando una <b>pirámide</b>.
+        Con 3 pasos todavía se lee, pero con 6 u 8 pasos se vuelve muy difícil de leer, de mantener y de depurar.
+        Además repetimos <code>if (err)</code> en cada nivel.
+      </div>
+
+      <h3>🧪 Pruébalo</h3>
+      <p>Pulsa el botón y observa el panel: la línea <span style="color:#b45309"><b>amarilla</b></span> aparece
+         <b>antes</b> que las respuestas, aunque en el código está escrita al final.</p>
+      <div class="controles">
+        <button id="btn-callback">▶ Ejecutar con Callback</button>
+        <button class="btn-limpiar" data-limpiar="panel-callback">🧹 Limpiar</button>
+      </div>
+      <div class="panel" id="panel-callback"></div>
+
+      <button class="btn-toggle" data-toggle="cmp-callback" data-mostrar="👁️ Mostrar: API real vs simulación con setTimeout" data-ocultar="🙈 Ocultar comparación">👁️ Mostrar: API real vs simulación con setTimeout</button>
+      <div class="comparacion" id="cmp-callback" hidden>
+        <p>A la izquierda, la petición <b>real</b> a json-server. A la derecha, la <b>misma función</b> simulada con <code>setTimeout</code>
+           y datos en memoria (no necesita servidor). <mark>Lo resaltado en amarillo</mark> es lo único que cambia:
+           <b>la forma de usar la función es idéntica</b>.</p>
+        <div class="dos-columnas">
+          <div class="col real">
+            <h4>🌐 Llamada real a la API (json-server)</h4>
+            <pre><code><span class="c">// Los datos viven en el SERVIDOR (db.json)</span>
+<mark><span class="k">const</span> API = <span class="s">"http://localhost:3000"</span>;</mark>
+
+
+
+<span class="k">function</span> getUsuario(id, callback) {
+<mark>  <span class="k">const</span> xhr = <span class="k">new</span> XMLHttpRequest();
+  xhr.open(<span class="s">"GET"</span>, API + <span class="s">"/usuarios/"</span> + id);
+  xhr.onload = () =&gt; {</mark>          <span class="c">// avisa al llegar</span>
+    <span class="k">if</span> (<mark>xhr.status === 200</mark>)
+      callback(<span class="k">null</span>, <mark>JSON.parse(xhr.responseText)</mark>);
+    <span class="k">else</span>
+      callback(<span class="k">new</span> Error(<mark><span class="s">"HTTP "</span> + xhr.status</mark>));
+<mark>  };
+  xhr.send();</mark>
+}
+
+<span class="c">// Uso</span>
+getUsuario(<span class="s">"1"</span>, (err, usuario) =&gt; {
+  <span class="k">if</span> (err) <span class="k">return</span> console.error(err.message);
+  console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+});</code></pre>
+          </div>
+          <div class="col sim">
+            <h4>⏲️ Simulación con setTimeout (sin servidor)</h4>
+            <pre><code><span class="c">// Los datos viven en MEMORIA</span>
+<mark><span class="k">const</span> usuarios = [
+  { id: <span class="s">"1"</span>, nombre: <span class="s">"Ana Gómez"</span> },
+  { id: <span class="s">"2"</span>, nombre: <span class="s">"Luis Pérez"</span> },
+];</mark>
+
+<span class="k">function</span> getUsuario(id, callback) {
+<mark>  setTimeout(() =&gt; {</mark>             <span class="c">// finge la espera</span>
+    <mark><span class="k">const</span> usuario = usuarios.find(u =&gt; u.id === id);</mark>
+    <span class="k">if</span> (<mark>usuario</mark>)
+      callback(<span class="k">null</span>, <mark>usuario</mark>);
+    <span class="k">else</span>
+      callback(<span class="k">new</span> Error(<mark><span class="s">"No encontrado"</span></mark>));
+<mark>  }, 700);</mark>                       <span class="c">// 700 ms = 'la red'</span>
+}
+
+
+<span class="c">// Uso (¡idéntico!)</span>
+getUsuario(<span class="s">"1"</span>, (err, usuario) =&gt; {
+  <span class="k">if</span> (err) <span class="k">return</span> console.error(err.message);
+  console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+});</code></pre>
+          </div>
+        </div>
+        <div class="clave">🔍 <b>Qué observar:</b> en la real, quien "avisa" es <code>xhr.onload</code> cuando llega la respuesta del servidor; en la simulada, es <code>setTimeout</code> cuando pasan 700 ms. En los dos casos se llama al <b>mismo callback</b> con <code>(err, datos)</code>. Pulsa <b>Ejecutar ambos</b>: en los dos paneles la línea amarilla sale primero, porque la asincronía se comporta igual.</div>
+        <div class="controles">
+          <button class="btn-real" data-run="callback" data-modo="real">🌐 Ejecutar real</button>
+          <button class="btn-sim" data-run="callback" data-modo="sim">⏲️ Ejecutar simulado</button>
+          <button data-run="callback" data-modo="ambos">▶ Ejecutar ambos en paralelo</button>
+          <button class="btn-limpiar" data-limpiar="cmp-callback-real,cmp-callback-sim">🧹 Limpiar</button>
+        </div>
+        <div class="dos-columnas">
+          <div><div class="titulo-panel real">🌐 Resultado real</div><div class="panel" id="cmp-callback-real"></div></div>
+          <div><div class="titulo-panel sim">⏲️ Resultado simulado</div><div class="panel" id="cmp-callback-sim"></div></div>
+        </div>
+      </div>
+
+      <h3>Ventajas y desventajas</h3>
+      <div class="pros-contras">
+        <div class="pros">✅ <b>Ventajas</b>
+          <ul><li>Concepto sencillo: "llámame cuando termines".</li>
+              <li>Funciona en cualquier versión de JavaScript.</li></ul></div>
+        <div class="contras">❌ <b>Desventajas</b>
+          <ul><li>Anidamiento excesivo (pirámide).</li>
+              <li>Manejo de errores repetido en cada nivel.</li>
+              <li>Difícil de leer cuando hay muchos pasos.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="promesa" id="promesa">
+      <h2><span class="numero">2</span>Promesa (Promise)</h2>
+
+      <h3>¿Qué es?</h3>
+      <p>Una <b>promesa</b> es un <b>objeto</b> que representa un valor que <b>todavía no tenemos, pero tendremos en el futuro</b>
+         (o un error, si algo sale mal). En lugar de pasar un callback, la función <b>devuelve una promesa</b>,
+         y nosotros le decimos qué hacer cuando se cumpla.</p>
+
+      <div class="analogia">
+        🎟️ <b>Analogía:</b> en el restaurante te dan un <b>ticket con un número</b>. Ese ticket es la promesa:
+        todavía no es tu hamburguesa, pero <b>garantiza</b> que te la darán (o que te avisarán si se acabó el pan).
+        Con el ticket en la mano puedes decir: <i>"<b>cuando</b> esté lista (<code>.then</code>), me la como;
+        <b>si</b> hay un problema (<code>.catch</code>), pido otra cosa"</i>.
+      </div>
+
+      <h3>Los 3 estados de una promesa</h3>
+      <table>
+        <tr><th>Estado</th><th>Significado</th><th>En el restaurante</th></tr>
+        <tr><td>⏳ <b>pending</b> (pendiente)</td><td>Aún esperando la respuesta.</td><td>Están cocinando tu pedido.</td></tr>
+        <tr><td>✅ <b>fulfilled</b> (cumplida)</td><td>Todo salió bien → se llama a <code>resolve(datos)</code> y se ejecuta <code>.then</code>.</td><td>Te entregan la hamburguesa.</td></tr>
+        <tr><td>❌ <b>rejected</b> (rechazada)</td><td>Hubo un error → se llama a <code>reject(error)</code> y se ejecuta <code>.catch</code>.</td><td>"Lo sentimos, se acabó el pan".</td></tr>
+      </table>
+
+      <h3>¿Cómo se ve en el código?</h3>
+      <pre><code><span class="c">// 1. Creamos una función que DEVUELVE una promesa</span>
+<span class="k">function</span> getConPromesa(url) {
+  <span class="k">return</span> <span class="k">new</span> Promise((resolve, reject) =&gt; {
+    getConCallback(url, (err, datos) =&gt; {
+      <span class="k">if</span> (err) reject(err);    <span class="c">// ❌ la promesa pasa a "rejected"</span>
+      <span class="k">else</span> resolve(datos);     <span class="c">// ✅ la promesa pasa a "fulfilled"</span>
+    });
+  });
+}
+
+<span class="c">// 2. La usamos encadenando .then(): ¡ya no hay pirámide!</span>
+console.log(<span class="s">"Pidiendo usuario 1..."</span>);
+
+getConPromesa(<span class="s">"/usuarios/1"</span>)
+  .then(usuario =&gt; {
+    console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+    <span class="k">return</span> getConPromesa(<span class="s">"/posts?usuarioId="</span> + usuario.id); <span class="c">// devolvemos otra promesa</span>
+  })
+  .then(posts =&gt; {
+    console.log(<span class="s">"Posts:"</span>, posts.map(p =&gt; p.titulo).join(<span class="s">" | "</span>));
+    <span class="k">return</span> getConPromesa(<span class="s">"/comentarios?postId="</span> + posts[0].id);
+  })
+  .then(comentarios =&gt; console.log(<span class="s">"Comentarios:"</span>, comentarios.length))
+  .<span class="k">catch</span>(err =&gt; console.error(err.message))   <span class="c">// 👈 UN SOLO lugar para TODOS los errores</span>
+  .<span class="k">finally</span>(() =&gt; console.log(<span class="s">"Fin"</span>));         <span class="c">// se ejecuta siempre, con éxito o error</span>
+
+console.log(<span class="s">"Esta línea se imprime antes de la respuesta (no bloqueante)"</span>);</code></pre>
+
+      <h3>Explicación paso a paso</h3>
+      <ol class="pasos">
+        <li><code>new Promise((resolve, reject) =&gt; {...})</code> crea la promesa. Dentro hacemos el trabajo lento y,
+            al terminar, llamamos a <code>resolve</code> (bien) o <code>reject</code> (mal).</li>
+        <li><code>.then(funcion)</code> dice: <i>"cuando la promesa se cumpla, ejecuta esta función con el resultado"</i>.</li>
+        <li>El truco está en el <code>return</code>: si dentro de un <code>.then</code> <b>devolvemos otra promesa</b>,
+            el siguiente <code>.then</code> espera a que esa se cumpla. Así los pasos quedan <b>uno debajo del otro</b>, no uno dentro del otro.</li>
+        <li>Si <b>cualquier</b> paso falla, JavaScript salta directamente al <code>.catch</code>. No hay que revisar errores en cada paso.</li>
+        <li><code>.finally</code> se ejecuta siempre al final, ideal para ocultar un "cargando...".</li>
+      </ol>
+
+      <div class="clave">
+        🔑 <b>Dato:</b> <code>fetch()</code>, la función moderna para hacer peticiones, <b>ya devuelve una promesa</b>.
+        Aquí creamos la promesa "a mano" con <code>new Promise</code> para que veas cómo funciona por dentro.
+      </div>
+
+      <h3>🧪 Pruébalo</h3>
+      <p>Compara con el callback: el resultado es el mismo, pero el código es una <b>cadena plana</b>.
+         Prueba también con el usuario <b>99</b> (arriba) para ver cómo el error cae directo en el <code>.catch</code>.</p>
+      <div class="controles">
+        <button id="btn-promesa">▶ Ejecutar con Promesa</button>
+        <button class="btn-limpiar" data-limpiar="panel-promesa">🧹 Limpiar</button>
+      </div>
+      <div class="panel" id="panel-promesa"></div>
+
+      <button class="btn-toggle" data-toggle="cmp-promesa" data-mostrar="👁️ Mostrar: API real vs simulación con setTimeout" data-ocultar="🙈 Ocultar comparación">👁️ Mostrar: API real vs simulación con setTimeout</button>
+      <div class="comparacion" id="cmp-promesa" hidden>
+        <p>A la izquierda, la petición <b>real</b> a json-server. A la derecha, la <b>misma función</b> simulada con <code>setTimeout</code>
+           y datos en memoria (no necesita servidor). <mark>Lo resaltado en amarillo</mark> es lo único que cambia:
+           <b>la forma de usar la función es idéntica</b>.</p>
+        <div class="dos-columnas">
+          <div class="col real">
+            <h4>🌐 Llamada real a la API (json-server)</h4>
+            <pre><code><span class="c">// Los datos viven en el SERVIDOR (db.json)</span>
+<mark><span class="k">const</span> API = <span class="s">"http://localhost:3000"</span>;</mark>
+
+
+
+<span class="k">function</span> getUsuario(id) {
+  <span class="k">return new</span> Promise((resolve, reject) =&gt; {
+<mark>    <span class="k">const</span> xhr = <span class="k">new</span> XMLHttpRequest();
+    xhr.open(<span class="s">"GET"</span>, API + <span class="s">"/usuarios/"</span> + id);
+    xhr.onload = () =&gt; {</mark>
+      <span class="k">if</span> (<mark>xhr.status === 200</mark>)
+        resolve(<mark>JSON.parse(xhr.responseText)</mark>);
+      <span class="k">else</span>
+        reject(<span class="k">new</span> Error(<mark><span class="s">"HTTP "</span> + xhr.status</mark>));
+<mark>    };
+    xhr.send();</mark>
+  });
+}
+<span class="c">// 💡 En la vida real: fetch(url) ya devuelve una promesa</span>
+
+<span class="c">// Uso</span>
+getUsuario(<span class="s">"1"</span>)
+  .then(usuario =&gt; console.log(<span class="s">"Usuario:"</span>, usuario.nombre))
+  .catch(err =&gt; console.error(err));</code></pre>
+          </div>
+          <div class="col sim">
+            <h4>⏲️ Simulación con setTimeout (sin servidor)</h4>
+            <pre><code><span class="c">// Los datos viven en MEMORIA</span>
+<mark><span class="k">const</span> usuarios = [
+  { id: <span class="s">"1"</span>, nombre: <span class="s">"Ana Gómez"</span> },
+  { id: <span class="s">"2"</span>, nombre: <span class="s">"Luis Pérez"</span> },
+];</mark>
+
+<span class="k">function</span> getUsuario(id) {
+  <span class="k">return new</span> Promise((resolve, reject) =&gt; {
+<mark>    setTimeout(() =&gt; {</mark>
+      <mark><span class="k">const</span> usuario = usuarios.find(u =&gt; u.id === id);</mark>
+      <span class="k">if</span> (<mark>usuario</mark>)
+        resolve(<mark>usuario</mark>);
+      <span class="k">else</span>
+        reject(<span class="k">new</span> Error(<mark><span class="s">"No encontrado"</span></mark>));
+<mark>    }, 700);</mark>
+  });
+}
+
+
+
+<span class="c">// Uso (¡idéntico!)</span>
+getUsuario(<span class="s">"1"</span>)
+  .then(usuario =&gt; console.log(<span class="s">"Usuario:"</span>, usuario.nombre))
+  .catch(err =&gt; console.error(err));</code></pre>
+          </div>
+        </div>
+        <div class="clave">🔍 <b>Qué observar:</b> en los dos lados la función <b>devuelve</b> un <code>new Promise</code>. Lo único distinto es <b>qué</b> dispara <code>resolve</code> o <code>reject</code>: la respuesta del servidor o el fin del <code>setTimeout</code>. Quien usa <code>getUsuario</code> con <code>.then/.catch</code> no sabe (ni le importa) si los datos vienen de una API o de una simulación. Elige el usuario <b>99</b> y ejecuta ambos: los dos caen en el <code>.catch</code>.</div>
+        <div class="controles">
+          <button class="btn-real" data-run="promesa" data-modo="real">🌐 Ejecutar real</button>
+          <button class="btn-sim" data-run="promesa" data-modo="sim">⏲️ Ejecutar simulado</button>
+          <button data-run="promesa" data-modo="ambos">▶ Ejecutar ambos en paralelo</button>
+          <button class="btn-limpiar" data-limpiar="cmp-promesa-real,cmp-promesa-sim">🧹 Limpiar</button>
+        </div>
+        <div class="dos-columnas">
+          <div><div class="titulo-panel real">🌐 Resultado real</div><div class="panel" id="cmp-promesa-real"></div></div>
+          <div><div class="titulo-panel sim">⏲️ Resultado simulado</div><div class="panel" id="cmp-promesa-sim"></div></div>
+        </div>
+      </div>
+
+      <h3>Ventajas y desventajas</h3>
+      <div class="pros-contras">
+        <div class="pros">✅ <b>Ventajas</b>
+          <ul><li>Se acaba la pirámide: cadena plana con <code>.then</code>.</li>
+              <li>Un solo <code>.catch</code> para todos los errores.</li>
+              <li>Permite herramientas como <code>Promise.all</code>.</li></ul></div>
+        <div class="contras">❌ <b>Desventajas</b>
+          <ul><li>Muchos <code>.then</code> y <code>return</code> todavía cuestan de leer.</li>
+              <li>Compartir datos entre pasos es incómodo (hay que guardarlos en variables externas).</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="async" id="async">
+      <h2><span class="numero">3</span>async / await</h2>
+
+      <h3>¿Qué es?</h3>
+      <p><code>async/await</code> es una forma <b>más cómoda de escribir promesas</b>. Por dentro sigue usando promesas,
+         pero el código <b>se lee como si fuera normal</b>, de arriba hacia abajo, línea por línea.</p>
+      <ul>
+        <li><code>async</code> se pone delante de una función para indicar que dentro vamos a esperar cosas.
+            Una función <code>async</code> <b>siempre devuelve una promesa</b>.</li>
+        <li><code>await</code> se pone delante de una promesa y significa: <b>"espera aquí hasta que esté lista y dame el resultado"</b>.
+            Solo se puede usar dentro de una función <code>async</code>.</li>
+      </ul>
+
+      <div class="analogia">
+        📖 <b>Analogía:</b> es como seguir una <b>receta de cocina</b>: <i>"espera a que hierva el agua, luego
+        añade la pasta, espera 10 minutos, luego escúrrela"</i>. Lees los pasos en orden y cada "espera" es un <code>await</code>.
+        Mientras tanto, la cocina (el navegador) no se congela: puedes seguir haciendo otras cosas.
+      </div>
+
+      <h3>¿Cómo se ve en el código?</h3>
+      <pre><code><span class="c">// 1. Función que hace la petición con fetch (fetch ya devuelve una promesa)</span>
+<span class="k">async</span> <span class="k">function</span> getConFetch(url) {
+  <span class="k">const</span> respuesta = <span class="k">await</span> fetch(API + url);       <span class="c">// espera la respuesta HTTP</span>
+  <span class="k">if</span> (!respuesta.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">"Falló"</span>);    <span class="c">// lanzar error = reject</span>
+  <span class="k">return</span> respuesta.json();                        <span class="c">// devolver = resolve</span>
+}
+
+<span class="c">// 2. El mismo ejercicio: ¡parece código normal!</span>
+<span class="k">async</span> <span class="k">function</span> demo() {
+  console.log(<span class="s">"Pidiendo usuario 1..."</span>);
+  <span class="k">try</span> {
+    <span class="k">const</span> usuario = <span class="k">await</span> getConFetch(<span class="s">"/usuarios/1"</span>);
+    console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+
+    <span class="k">const</span> posts = <span class="k">await</span> getConFetch(<span class="s">"/posts?usuarioId="</span> + usuario.id);
+    console.log(<span class="s">"Posts:"</span>, posts.map(p =&gt; p.titulo).join(<span class="s">" | "</span>));
+
+    <span class="k">const</span> comentarios = <span class="k">await</span> getConFetch(<span class="s">"/comentarios?postId="</span> + posts[0].id);
+    console.log(<span class="s">"Comentarios:"</span>, comentarios.length);
+  } <span class="k">catch</span> (err) {
+    console.error(err.message);   <span class="c">// 👈 errores con el try/catch de siempre</span>
+  } <span class="k">finally</span> {
+    console.log(<span class="s">"Fin"</span>);
+  }
+}</code></pre>
+
+      <h3>Explicación paso a paso</h3>
+      <ol class="pasos">
+        <li>Marcamos la función con <code>async</code> para poder usar <code>await</code> dentro.</li>
+        <li><code>await getConFetch("/usuarios/1")</code> <b>pausa la función</b> (¡solo esa función, no toda la página!)
+            hasta que llega el usuario, y lo guarda en la variable <code>usuario</code>.</li>
+        <li>La siguiente línea ya puede usar <code>usuario.id</code> con total tranquilidad, porque sabemos que ya llegó.</li>
+        <li>Lo mismo con los posts y los comentarios: <b>tres líneas, tres esperas, en orden</b>.</li>
+        <li>Si algo falla, se "lanza" un error que capturamos con <code>try/catch</code>, igual que en código normal.</li>
+        <li>Todas las variables (<code>usuario</code>, <code>posts</code>, <code>comentarios</code>) están disponibles al mismo tiempo, sin trucos.</li>
+      </ol>
+
+      <div class="clave">
+        🔑 <b>Equivalencias para recordar:</b><br>
+        <code>await promesa</code> ≈ <code>promesa.then(valor =&gt; ...)</code><br>
+        <code>try { } catch (err) { }</code> ≈ <code>.catch(err =&gt; ...)</code><br>
+        <code>return valor</code> dentro de <code>async</code> ≈ <code>resolve(valor)</code> &nbsp;·&nbsp;
+        <code>throw error</code> ≈ <code>reject(error)</code>
+      </div>
+
+      <h3>🧪 Pruébalo</h3>
+      <div class="controles">
+        <button id="btn-async">▶ Ejecutar con async/await</button>
+        <button id="btn-paralelo">⚡ Bonus: Promise.all (en paralelo)</button>
+        <button class="btn-limpiar" data-limpiar="panel-async">🧹 Limpiar</button>
+      </div>
+      <div class="panel" id="panel-async"></div>
+
+      <button class="btn-toggle" data-toggle="cmp-async" data-mostrar="👁️ Mostrar: API real vs simulación con setTimeout" data-ocultar="🙈 Ocultar comparación">👁️ Mostrar: API real vs simulación con setTimeout</button>
+      <div class="comparacion" id="cmp-async" hidden>
+        <p>A la izquierda, la petición <b>real</b> a json-server. A la derecha, la <b>misma función</b> simulada con <code>setTimeout</code>
+           y datos en memoria (no necesita servidor). <mark>Lo resaltado en amarillo</mark> es lo único que cambia:
+           <b>la forma de usar la función es idéntica</b>.</p>
+        <div class="dos-columnas">
+          <div class="col real">
+            <h4>🌐 Llamada real a la API (json-server)</h4>
+            <pre><code><span class="c">// Los datos viven en el SERVIDOR (db.json)</span>
+<mark><span class="k">const</span> API = <span class="s">"http://localhost:3000"</span>;</mark>
+
+
+
+<span class="k">async function</span> getUsuario(id) {
+<mark>  <span class="k">const</span> res = <span class="k">await</span> fetch(API + <span class="s">"/usuarios/"</span> + id);</mark>
+  <span class="k">if</span> (<mark>!res.ok</mark>) <span class="k">throw new</span> Error(<mark><span class="s">"HTTP "</span> + res.status</mark>);
+  <span class="k">return</span> <mark>res.json()</mark>;
+}
+<span class="c">// fetch YA devuelve una promesa → await directo</span>
+
+<span class="c">// Uso</span>
+<span class="k">async function</span> main() {
+  <span class="k">try</span> {
+    <span class="k">const</span> usuario = <span class="k">await</span> getUsuario(<span class="s">"1"</span>);
+    console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+  } <span class="k">catch</span> (err) {
+    console.error(err.message);
+  }
+}</code></pre>
+          </div>
+          <div class="col sim">
+            <h4>⏲️ Simulación con setTimeout (sin servidor)</h4>
+            <pre><code><span class="c">// Los datos viven en MEMORIA</span>
+<mark><span class="k">const</span> usuarios = [
+  { id: <span class="s">"1"</span>, nombre: <span class="s">"Ana Gómez"</span> },
+  { id: <span class="s">"2"</span>, nombre: <span class="s">"Luis Pérez"</span> },
+];</mark>
+
+<span class="c">// setTimeout NO devuelve promesa → la envolvemos</span>
+<mark><span class="k">const</span> dormir = ms =&gt; <span class="k">new</span> Promise(r =&gt; setTimeout(r, ms));</mark>
+
+<span class="k">async function</span> getUsuario(id) {
+<mark>  <span class="k">await</span> dormir(700);</mark>                 <span class="c">// finge la espera</span>
+  <mark><span class="k">const</span> usuario = usuarios.find(u =&gt; u.id === id);</mark>
+  <span class="k">if</span> (<mark>!usuario</mark>) <span class="k">throw new</span> Error(<mark><span class="s">"No encontrado"</span></mark>);
+  <span class="k">return</span> <mark>usuario</mark>;
+}
+<span class="c">// Uso (¡idéntico!)</span>
+<span class="k">async function</span> main() {
+  <span class="k">try</span> {
+    <span class="k">const</span> usuario = <span class="k">await</span> getUsuario(<span class="s">"1"</span>);
+    console.log(<span class="s">"Usuario:"</span>, usuario.nombre);
+  } <span class="k">catch</span> (err) {
+    console.error(err.message);
+  }
+}</code></pre>
+          </div>
+        </div>
+        <div class="clave">🔍 <b>Qué observar:</b> <code>await</code> solo funciona con <b>promesas</b>. <code>fetch</code> ya devuelve una, así que se espera directamente. <code>setTimeout</code> <b>no</b> devuelve una promesa (<code>await setTimeout(...)</code> no esperaría nada), por eso la envolvemos en <code>dormir(ms)</code>. Después, <code>throw</code> y <code>return</code> funcionan exactamente igual en los dos lados.</div>
+        <div class="controles">
+          <button class="btn-real" data-run="async" data-modo="real">🌐 Ejecutar real</button>
+          <button class="btn-sim" data-run="async" data-modo="sim">⏲️ Ejecutar simulado</button>
+          <button data-run="async" data-modo="ambos">▶ Ejecutar ambos en paralelo</button>
+          <button class="btn-limpiar" data-limpiar="cmp-async-real,cmp-async-sim">🧹 Limpiar</button>
+        </div>
+        <div class="dos-columnas">
+          <div><div class="titulo-panel real">🌐 Resultado real</div><div class="panel" id="cmp-async-real"></div></div>
+          <div><div class="titulo-panel sim">⏲️ Resultado simulado</div><div class="panel" id="cmp-async-sim"></div></div>
+        </div>
+      </div>
+
+      <h3>⚡ Bonus: esperar varias cosas a la vez con <code>Promise.all</code></h3>
+      <p>En nuestro ejercicio los pasos dependen uno del otro, así que deben ir en orden. Pero si las peticiones
+         <b>son independientes</b> (por ejemplo, traer todos los usuarios, todos los posts y todos los comentarios),
+         no tiene sentido esperar una tras otra. Con <code>Promise.all</code> las lanzamos <b>todas a la vez</b>
+         y esperamos a que terminen juntas:</p>
+      <pre><code><span class="k">const</span> [usuarios, posts, comentarios] = <span class="k">await</span> Promise.all([
+  getConFetch(<span class="s">"/usuarios"</span>),
+  getConFetch(<span class="s">"/posts"</span>),
+  getConFetch(<span class="s">"/comentarios"</span>),
+]);
+<span class="c">// En secuencia: 0,7 + 0,7 + 0,7 = 2,1 s  ·  En paralelo: ≈ 0,7 s</span></code></pre>
+      <p>Pulsa el botón <b>⚡ Bonus</b> y fíjate en que las tres respuestas llegan en el tiempo de una sola.</p>
+
+      <h3>Ventajas y desventajas</h3>
+      <div class="pros-contras">
+        <div class="pros">✅ <b>Ventajas</b>
+          <ul><li>El código más fácil de leer: de arriba a abajo.</li>
+              <li>Errores con el <code>try/catch</code> de siempre.</li>
+              <li>Es la forma recomendada hoy en día.</li></ul></div>
+        <div class="contras">❌ <b>Desventajas</b>
+          <ul><li><code>await</code> solo funciona dentro de funciones <code>async</code>.</li>
+              <li>Es fácil olvidarse de que hay asincronía y poner <code>await</code> en serie cuando se podría usar <code>Promise.all</code>.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="resumen" id="resumen">
+      <h2>📋 Resumen: las tres formas, lado a lado</h2>
+      <table>
+        <tr><th></th><th>1. Callback</th><th>2. Promesa</th><th>3. async/await</th></tr>
+        <tr><td><b>Idea</b></td><td>"Llámame cuando termines"</td><td>"Te doy un ticket por un valor futuro"</td><td>"Espera aquí hasta que esté listo"</td></tr>
+        <tr><td><b>Cómo se recibe el resultado</b></td><td>Como parámetro de una función</td><td>Dentro de <code>.then()</code></td><td>En una variable con <code>await</code></td></tr>
+        <tr><td><b>Errores</b></td><td><code>if (err)</code> en cada nivel</td><td>Un <code>.catch()</code> al final</td><td><code>try / catch</code></td></tr>
+        <tr><td><b>Forma del código</b></td><td>Pirámide (anidado) ➡️</td><td>Cadena (plano) ⬇️</td><td>Lineal, como código normal ⬇️</td></tr>
+        <tr><td><b>Época</b></td><td>La más antigua</td><td>ES6 (2015)</td><td>ES2017, la más moderna</td></tr>
+      </table>
+
+      <div class="clave" style="margin-top:20px">
+        🎯 <b>Conclusión para recordar:</b> las tres hacen <b>lo mismo</b> — esperar algo que tarda sin bloquear el programa.
+        Cada una <b>mejora</b> a la anterior: las <b>promesas</b> resolvieron la pirámide de los <b>callbacks</b>,
+        y <b>async/await</b> hizo que las promesas se leyeran como código normal.
+        Hoy en día, lo recomendable es usar <b>async/await</b>, pero entender callbacks y promesas te ayuda a saber qué pasa por debajo.
+      </div>
+
+      <h3>✍️ Ejercicios propuestos</h3>
+      <ol class="pasos">
+        <li>Pulsa <b>"Ejecutar las 3 pruebas a la vez"</b> (arriba). ¿Terminan todas al mismo tiempo? ¿Por qué?</li>
+        <li>Elige el usuario <b>99</b> y ejecuta cada prueba. ¿En qué línea del código se maneja el error en cada caso?</li>
+        <li>Abre <code>public/js/app.js</code> y cambia <code>RETARDO_MS</code> a <code>2000</code>. ¿Qué cambia en la línea amarilla?</li>
+        <li>Agrega un cuarto paso: después de los comentarios, vuelve a pedir el usuario dueño del post. Hazlo en los tres estilos.</li>
+        <li>Con async/await, crea un nuevo post con <code>fetch(API + "/posts", { method: "POST", ... })</code> y comprueba que aparece en <a href="http://localhost:3000/posts" target="_blank">/posts</a>.</li>
+      </ol>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/simulado.js"></script>
+</body>
+</html>

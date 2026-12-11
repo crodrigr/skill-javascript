@@ -1,0 +1,58 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre": "Ana Gómez",
+      "email": "ana@correo.com"
+    },
+    {
+      "id": "2",
+      "nombre": "Luis Pérez",
+      "email": "luis@correo.com"
+    },
+    {
+      "id": "3",
+      "nombre": "Marta Ruiz",
+      "email": "marta@correo.com"
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "usuarioId": 1,
+      "titulo": "Aprendiendo callbacks"
+    },
+    {
+      "id": "2",
+      "usuarioId": 1,
+      "titulo": "Las promesas son geniales"
+    },
+    {
+      "id": "3",
+      "usuarioId": 2,
+      "titulo": "async/await al rescate"
+    },
+    {
+      "id": "4",
+      "usuarioId": 3,
+      "titulo": "JSON Server en 1 minuto"
+    }
+  ],
+  "comentarios": [
+    {
+      "id": "1",
+      "postId": 1,
+      "texto": "¡Muy claro!"
+    },
+    {
+      "id": "2",
+      "postId": 1,
+      "texto": "Cuidado con el callback hell"
+    },
+    {
+      "id": "3",
+      "postId": 3,
+      "texto": "Prefiero async/await"
+    }
+  ]
+}

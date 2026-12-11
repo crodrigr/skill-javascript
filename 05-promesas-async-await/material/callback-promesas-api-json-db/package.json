@@ -1,0 +1,13 @@
+{
+  "name": "proyecto-api-json-db",
+  "version": "1.0.0",
+  "description": "Demo de callbacks, promesas y async/await consumiendo json-server",
+  "type": "module",
+  "scripts": {
+    "server": "json-server db.json --port 3000 --static public",
+    "demo": "node demo-node.js"
+  },
+  "devDependencies": {
+    "json-server": "^1.0.0-beta.3"
+  }
+}
