@@ -11,17 +11,17 @@
 <hr>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">🎯 Objetivo</h2></summary>
+<summary><strong style="font-size:1.25em">🎯 Objetivo</strong></summary>
 
 Aprender a gestionar eventos en JavaScript mediante la construcción de un laboratorio interactivo llamado **Event Lab**.
 
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">1. Preparación del proyecto</h2></summary>
+<summary><strong style="font-size:1.25em">1. Preparación del proyecto</strong></summary>
 
 <details>
-<summary><h3 style="display:inline;font-size:1.1em">Paso 1. Crear la estructura</h3></summary>
+<summary><strong style="font-size:1.1em">Paso 1. Crear la estructura</strong></summary>
 
 ```text
 event-lab/
@@ -33,7 +33,7 @@ event-lab/
 </details>
 
 <details>
-<summary><h3 style="display:inline;font-size:1.1em">Paso 2. Crear el HTML base</h3></summary>
+<summary><strong style="font-size:1.1em">Paso 2. Crear el HTML base</strong></summary>
 
 📁 Archivo: `index.html`
 
@@ -62,7 +62,7 @@ event-lab/
 </details>
 
 <details>
-<summary><h3 style="display:inline;font-size:1.1em">Paso 3. Agregar los estilos</h3></summary>
+<summary><strong style="font-size:1.1em">Paso 3. Agregar los estilos</strong></summary>
 
 📁 Archivo: `styles.css`
 
@@ -127,7 +127,7 @@ li {
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">2. Eventos básicos</h2></summary>
+<summary><strong style="font-size:1.25em">2. Eventos básicos</strong></summary>
 
 ### Concepto
 
@@ -167,7 +167,7 @@ elemento.addEventListener("evento", manejador);
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">3. Parámetros, this y event</h2></summary>
+<summary><strong style="font-size:1.25em">3. Parámetros, this y event</strong></summary>
 
 ### Concepto
 
@@ -224,7 +224,7 @@ document.querySelector("#btnEvent")
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">4. onclick vs. addEventListener</h2></summary>
+<summary><strong style="font-size:1.25em">4. onclick vs. addEventListener</strong></summary>
 
 ### Concepto
 
@@ -270,7 +270,7 @@ Listener 2
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">5. once y removeEventListener</h2></summary>
+<summary><strong style="font-size:1.25em">5. once y removeEventListener</strong></summary>
 
 ### Concepto
 
@@ -324,7 +324,7 @@ document.querySelector("#btnDesactivar")
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">6. Eventos del ratón y objeto event</h2></summary>
+<summary><strong style="font-size:1.25em">6. Eventos del ratón y objeto event</strong></summary>
 
 ### HTML — `index.html`
 
@@ -385,7 +385,7 @@ zona.addEventListener("mousemove", event => {
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">7. Eventos del teclado</h2></summary>
+<summary><strong style="font-size:1.25em">7. Eventos del teclado</strong></summary>
 
 ### HTML — `index.html`
 
@@ -429,7 +429,7 @@ campoTexto.addEventListener("input", event => {
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">8. Eventos de formulario y preventDefault</h2></summary>
+<summary><strong style="font-size:1.25em">8. Eventos de formulario y preventDefault</strong></summary>
 
 ### Concepto
 
@@ -500,7 +500,7 @@ actividad.addEventListener("change", event => {
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">9. Eventos del navegador</h2></summary>
+<summary><strong style="font-size:1.25em">9. Eventos del navegador</strong></summary>
 
 ### HTML — `index.html`
 
@@ -555,7 +555,7 @@ mostrarTamano();
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">10. Eventos personalizados — CustomEvent</h2></summary>
+<summary><strong style="font-size:1.25em">10. Eventos personalizados — CustomEvent</strong></summary>
 
 ### Concepto
 
@@ -616,7 +616,7 @@ Procesar información
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">11. EventTarget y eventos cancelables</h2></summary>
+<summary><strong style="font-size:1.25em">11. EventTarget y eventos cancelables</strong></summary>
 
 ### Concepto
 
@@ -682,7 +682,7 @@ document.querySelector("#btnEmisor")
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">12. Propagación y stopPropagation</h2></summary>
+<summary><strong style="font-size:1.25em">12. Propagación y stopPropagation</strong></summary>
 
 ### Concepto
 
@@ -753,7 +753,7 @@ padre.addEventListener("click", () => {
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">13. Delegación de eventos</h2></summary>
+<summary><strong style="font-size:1.25em">13. Delegación de eventos</strong></summary>
 
 ### Concepto
 
@@ -823,7 +823,7 @@ Presiona una actividad para seleccionarla. Los nuevos elementos también funcion
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">14. Resumen de conceptos</h2></summary>
+<summary><strong style="font-size:1.25em">14. Resumen de conceptos</strong></summary>
 
 | N.º | Tema                          | Concepto principal            |
 | --- | ----------------------------- | ----------------------------- |
@@ -846,7 +846,7 @@ Presiona una actividad para seleccionarla. Los nuevos elementos también funcion
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">15. Reto práctico</h2></summary>
+<summary><strong style="font-size:1.25em">15. Reto práctico</strong></summary>
 
 Sobre el último ejemplo de delegación de eventos, implementar:
 
@@ -858,7 +858,7 @@ Sobre el último ejemplo de delegación de eventos, implementar:
 </details>
 
 <details style="margin:1.4em 0">
-<summary><h2 style="display:inline;border:0;font-size:1.25em">16. Distribución del tiempo</h2></summary>
+<summary><strong style="font-size:1.25em">16. Distribución del tiempo</strong></summary>
 
 | Actividad                              | Tiempo      |
 | -------------------------------------- | ----------- |
