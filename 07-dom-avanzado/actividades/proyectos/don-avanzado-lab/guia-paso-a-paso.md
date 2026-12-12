@@ -1,15 +1,17 @@
-# DOM Lab – Guía práctica de desarrollo paso a paso
+<div style="background:rgba(135,131,120,0.12);border-radius:10px;padding:4px 18px 8px">
 
-**Proyecto:** Gestión de estudiantes con JavaScript y manipulación avanzada del DOM
+<h1 style="border:0;margin-bottom:0.4em;font-size:1.6em">DOM Lab – Guía práctica de desarrollo paso a paso</h1>
 
-**Tecnologías:** HTML5, CSS3 y JavaScript puro
+<p>
+<strong>Proyecto:</strong> Gestión de estudiantes con JavaScript y manipulación avanzada del DOM<br>
+<strong>Tecnologías:</strong> HTML5, CSS3 y JavaScript puro<br>
+<strong>Metodología:</strong> El docente desarrolla cada paso y los estudiantes lo reproducen simultáneamente.
+</p>
 
-**Metodología:** El docente desarrolla cada paso y los estudiantes lo reproducen simultáneamente.
+<hr>
 
----
-
-<details open>
-<summary><h2 style="display:inline-block;margin:0">1. Objetivo del proyecto</h2></summary>
+<details style="margin:1.4em 0">
+<summary><h2 style="display:inline;border:0;font-size:1.25em">1. Objetivo del proyecto</h2></summary>
 
 Construir una aplicación web para gestionar estudiantes y utilizarla para aprender, de forma práctica, las principales técnicas de manipulación del DOM.
 
@@ -28,8 +30,8 @@ La aplicación permitirá:
 
 </details>
 
-<details open>
-<summary><h2 style="display:inline-block;margin:0">2. Estructura final del proyecto</h2></summary>
+<details style="margin:1.4em 0">
+<summary><h2 style="display:inline;border:0;font-size:1.25em">2. Estructura final del proyecto</h2></summary>
 
 Primero crearemos las carpetas y archivos. Los iremos completando durante las sesiones.
 
@@ -49,8 +51,8 @@ dom-lab/
     └── animaciones.js
 ```
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">¿Qué responsabilidad tiene cada archivo?</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">¿Qué responsabilidad tiene cada archivo?</h3></summary>
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -68,13 +70,13 @@ dom-lab/
 
 </details>
 
-<details open>
-<summary><h2 style="display:inline-block;margin:0">SESIÓN 1. Construcción y manipulación de elementos DOM</h2></summary>
+<details style="margin:1.4em 0">
+<summary><h2 style="display:inline;border:0;font-size:1.25em">SESIÓN 1. Construcción y manipulación de elementos DOM</h2></summary>
 
 Objetivo: aprender a crear elementos HTML desde JavaScript, insertarlos, moverlos, clonarlos, reemplazarlos y eliminarlos.
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 1. Crear el proyecto</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 1. Crear el proyecto</h3></summary>
 
 Crear la carpeta `dom-lab` y dentro de ella las carpetas `css` y `js`.
 
@@ -102,12 +104,12 @@ Comprobar que todos los archivos existen antes de continuar.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 2. Crear la estructura HTML</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 2. Crear la estructura HTML</h3></summary>
 
 **Archivo:** `index.html`
 
-<details open>
+<details>
 <summary>Abrir <code>index.html</code> y agregar el siguiente código:</summary>
 
 ```html
@@ -213,8 +215,8 @@ Reproducir el HTML y verificar que los elementos aparezcan en el navegador.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 3. Crear los estilos iniciales</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 3. Crear los estilos iniciales</h3></summary>
 
 **Archivo:** `css/styles.css`
 
@@ -322,8 +324,8 @@ Copiar los estilos y verificar que la página tenga una presentación básica.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 4. Crear los datos de estudiantes</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 4. Crear los datos de estudiantes</h3></summary>
 
 **Archivo:** `js/estudiantes.js`
 
@@ -373,8 +375,8 @@ Reproducir el arreglo y reconocer su estructura.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 5. Crear elementos HTML desde JavaScript</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 5. Crear elementos HTML desde JavaScript</h3></summary>
 
 **Conceptos:** `createElement()`, `classList.add()`, `textContent`, `appendChild()`.
 
@@ -491,8 +493,8 @@ Deben aparecer las tres tarjetas de estudiantes.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 6. Insertar elementos en posiciones específicas</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 6. Insertar elementos en posiciones específicas</h3></summary>
 
 **Conceptos:** `insertBefore()`, `prepend()`, `append()`.
 
@@ -603,8 +605,8 @@ Modificar la función para insertar una tarjeta al final utilizando `appendChild
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 7. Mover elementos dentro del DOM</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 7. Mover elementos dentro del DOM</h3></summary>
 
 **Concepto:** mover nodos existentes.
 
@@ -674,8 +676,8 @@ Observar cómo cambia el orden de las tarjetas.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 8. Clonar elementos con cloneNode()</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 8. Clonar elementos con cloneNode()</h3></summary>
 
 **Concepto:** `cloneNode(true)`.
 
@@ -751,8 +753,8 @@ Presionar **Clonar primera tarjeta** y comprobar que aparece una copia al final.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 9. Reemplazar y eliminar nodos</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 9. Reemplazar y eliminar nodos</h3></summary>
 
 **Conceptos:** `replaceWith()` y `remove()`.
 
@@ -815,8 +817,8 @@ Observar que desaparece la primera tarjeta.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 10. Registrar estudiantes desde el formulario</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 10. Registrar estudiantes desde el formulario</h3></summary>
 
 **Conceptos:** eventos, `value`, `push()` y renderizado.
 
@@ -905,8 +907,8 @@ Registrar un estudiante y comprobar que aparece en la lista.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Cierre de la sesión 1</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Cierre de la sesión 1</h3></summary>
 
 **Tiempo:** 10 minutos.
 
@@ -924,10 +926,8 @@ El estudiante debe poder explicar y demostrar:
 
 </details>
 
----
-
-<details open>
-<summary><h2 style="display:inline-block;margin:0">SESIÓN 2. Propiedades, atributos y navegación del DOM</h2></summary>
+<details style="margin:1.4em 0">
+<summary><h2 style="display:inline;border:0;font-size:1.25em">SESIÓN 2. Propiedades, atributos y navegación del DOM</h2></summary>
 
 **Duración: 2 horas**
 
@@ -935,8 +935,8 @@ Objetivo: aprender a consultar y modificar propiedades, atributos, estilos y rel
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 11. Conocer las propiedades de los elementos</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 11. Conocer las propiedades de los elementos</h3></summary>
 
 **Conceptos:** `id`, `title`, `textContent`, `innerText`, `innerHTML`, `value`, `hidden`.
 
@@ -1008,8 +1008,8 @@ Abrir la consola del navegador para observar los resultados.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 12. Trabajar con href, src y dataset</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 12. Trabajar con href, src y dataset</h3></summary>
 
 **Conceptos:** atributos y datos personalizados.
 
@@ -1085,8 +1085,8 @@ Reproducir la función y observar el enlace, la imagen y los datos en consola.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 13. Modificar estilos desde JavaScript</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 13. Modificar estilos desde JavaScript</h3></summary>
 
 **Conceptos:** `style` y `getComputedStyle()`.
 
@@ -1140,8 +1140,8 @@ Cambiar el color de fondo y consultar los estilos desde la consola.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 14. Insertar elementos antes, después y dentro de otros elementos</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 14. Insertar elementos antes, después y dentro de otros elementos</h3></summary>
 
 **Conceptos:** `before()`, `after()`, `prepend()`, `append()` e `insertAdjacentHTML()`.
 
@@ -1234,8 +1234,8 @@ Probar las cuatro posiciones de `insertAdjacentHTML()` con contenido fijo.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 15. Navegar entre elementos del DOM</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 15. Navegar entre elementos del DOM</h3></summary>
 
 **Conceptos:** `parentElement`, `children`, `firstElementChild`, `lastElementChild`, `nextElementSibling` y `previousElementSibling`.
 
@@ -1304,8 +1304,8 @@ Ejecutar la función y explorar los resultados en la consola.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 16. Utilizar closest() para encontrar un elemento padre</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 16. Utilizar closest() para encontrar un elemento padre</h3></summary>
 
 **Concepto:** `closest()`.
 
@@ -1353,8 +1353,8 @@ Observar que devuelve la tarjeta completa.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 17. Recorrer y eliminar elementos sin romper la lista</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 17. Recorrer y eliminar elementos sin romper la lista</h3></summary>
 
 **Conceptos:** `querySelectorAll()`, `forEach()` y `remove()`.
 
@@ -1436,10 +1436,8 @@ Las tarjetas con nota inferior a 3 deben desaparecer.
 
 </details>
 
----
-
-<details open>
-<summary><h2 style="display:inline-block;margin:0">SESIÓN 3. Transiciones y animaciones</h2></summary>
+<details style="margin:1.4em 0">
+<summary><h2 style="display:inline;border:0;font-size:1.25em">SESIÓN 3. Transiciones y animaciones</h2></summary>
 
 **Duración: 2 horas**
 
@@ -1447,8 +1445,8 @@ Objetivo: utilizar CSS y JavaScript para animar elementos HTML y controlar su mo
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 18. Crear transiciones utilizando clases CSS</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 18. Crear transiciones utilizando clases CSS</h3></summary>
 
 **Conceptos:** `classList.add()`, `classList.remove()`, `classList.toggle()` y `transition`.
 
@@ -1518,8 +1516,8 @@ tarjeta.classList.toggle("animada");
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 19. Animar elementos con element.animate()</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 19. Animar elementos con element.animate()</h3></summary>
 
 **Concepto:** Web Animations API.
 
@@ -1624,8 +1622,8 @@ Probar después `pause()`, `play()` y `reverse()`.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 20. Utilizar requestAnimationFrame()</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 20. Utilizar requestAnimationFrame()</h3></summary>
 
 **Concepto:** ejecutar animaciones sincronizadas con el navegador.
 
@@ -1746,8 +1744,8 @@ Presionar el botón y observar cómo aumenta el ancho de la barra.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 21. Crear animaciones con @keyframes</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 21. Crear animaciones con @keyframes</h3></summary>
 
 **Concepto:** animaciones definidas en CSS.
 
@@ -1812,8 +1810,8 @@ Observar el efecto.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">Paso 22. Respetar prefers-reduced-motion</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">Paso 22. Respetar prefers-reduced-motion</h3></summary>
 
 **Concepto:** accesibilidad y preferencias de movimiento.
 
@@ -1883,8 +1881,8 @@ Reproducir el código y consultar el resultado en la consola.
 
 </details>
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">3. Ejercicio integrador final</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">3. Ejercicio integrador final</h3></summary>
 
 **Tiempo:** 20 minutos.
 
@@ -1956,8 +1954,8 @@ Agregar `animarTarjeta` al import correspondiente de `animaciones.js`.
 
 ---
 
-<details open>
-<summary><h3 style="display:inline-block;margin:0">4. Evaluación del proyecto</h3></summary>
+<details>
+<summary><h3 style="display:inline;font-size:1.1em">4. Evaluación del proyecto</h3></summary>
 
 | Criterio | Porcentaje |
 | --- | --- |
@@ -1992,10 +1990,8 @@ Agregar `animarTarjeta` al import correspondiente de `animaciones.js`.
 
 </details>
 
----
-
-<details open>
-<summary><h2 style="display:inline-block;margin:0">6. Correspondencia con los temas del DOM avanzado</h2></summary>
+<details style="margin:1.4em 0">
+<summary><h2 style="display:inline;border:0;font-size:1.25em">6. Correspondencia con los temas del DOM avanzado</h2></summary>
 
 | Tema original | Paso de la guía |
 | --- | --- |
@@ -2020,3 +2016,5 @@ Agregar `animarTarjeta` al import correspondiente de `animaciones.js`.
 **Resultado esperado:** al terminar las tres sesiones, el estudiante habrá construido una aplicación funcional y habrá utilizado los principales métodos y propiedades del DOM dentro de un mismo proyecto.
 
 </details>
+
+</div>
