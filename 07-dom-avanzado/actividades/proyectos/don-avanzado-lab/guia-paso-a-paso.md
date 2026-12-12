@@ -8,7 +8,8 @@
 
 ---
 
-## 1. Objetivo del proyecto
+<details open>
+<summary><h2>1. Objetivo del proyecto</h2></summary>
 
 Construir una aplicación web para gestionar estudiantes y utilizarla para aprender, de forma práctica, las principales técnicas de manipulación del DOM.
 
@@ -25,7 +26,10 @@ La aplicación permitirá:
 
 **Regla de trabajo:** No avanzar al siguiente paso hasta que el código del paso actual funcione.
 
-## 2. Estructura final del proyecto
+</details>
+
+<details open>
+<summary><h2>2. Estructura final del proyecto</h2></summary>
 
 Primero crearemos las carpetas y archivos. Los iremos completando durante las sesiones.
 
@@ -45,7 +49,8 @@ dom-lab/
     └── animaciones.js
 ```
 
-### ¿Qué responsabilidad tiene cada archivo?
+<details open>
+<summary><h3>¿Qué responsabilidad tiene cada archivo?</h3></summary>
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -59,11 +64,17 @@ dom-lab/
 
 **Importante:** Los ejemplos de manipulación del DOM se desarrollarán principalmente en `manipulacion-dom.js`. Las funciones se ejecutarán desde `app.js` mediante eventos.
 
-## SESIÓN 1. Construcción y manipulación de elementos DOM
+</details>
+
+</details>
+
+<details open>
+<summary><h2>SESIÓN 1. Construcción y manipulación de elementos DOM</h2></summary>
 
 Objetivo: aprender a crear elementos HTML desde JavaScript, insertarlos, moverlos, clonarlos, reemplazarlos y eliminarlos.
 
-### Paso 1. Crear el proyecto
+<details open>
+<summary><h3>Paso 1. Crear el proyecto</h3></summary>
 
 Crear la carpeta `dom-lab` y dentro de ella las carpetas `css` y `js`.
 
@@ -87,94 +98,99 @@ Reproducir la estructura de carpetas y archivos.
 
 Comprobar que todos los archivos existen antes de continuar.
 
+</details>
+
 ---
 
-### Paso 2. Crear la estructura HTML
+<details open>
+<summary><h3>Paso 2. Crear la estructura HTML</h3></summary>
 
 **Archivo:** `index.html`
 
-- Abrir `index.html` y agregar el siguiente código:
-    
-    ```html
-    <!DOCTYPE html>
-    <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>DOM Lab</title>
-        <link rel="stylesheet" href="css/styles.css">
-    </head>
-    <body>
-    
-        <main class="contenedor">
-    
-            <h1>DOM Lab - Gestión de estudiantes</h1>
-    
-            <section class="panel">
-    
-                <h2>Registrar estudiante</h2>
-    
-                <form id="formEstudiante">
-    
-                    <input
-                        type="text"
-                        id="nombre"
-                        placeholder="Nombre del estudiante"
-                        required
-                    >
-    
-                    <input
-                        type="number"
-                        id="edad"
-                        placeholder="Edad"
-                        min="1"
-                        required
-                    >
-    
-                    <input
-                        type="number"
-                        id="nota"
-                        placeholder="Nota"
-                        min="0"
-                        max="5"
-                        step="0.1"
-                        required
-                    >
-    
-                    <button type="submit">Agregar estudiante</button>
-    
-                </form>
-    
-            </section>
-    
-            <section class="panel">
-    
-                <h2>Lista de estudiantes</h2>
-    
-                <div class="acciones">
-                    <button id="btnInsertarInicio">Insertar al inicio</button>
-                    <button id="btnClonar">Clonar primera tarjeta</button>
-                    <button id="btnMover">Mover primera al final</button>
-                    <button id="btnEliminarReprobados">Eliminar reprobados</button>
-                </div>
-    
-                <div id="listaEstudiantes" class="lista-estudiantes"></div>
-    
-            </section>
-    
-            <section class="panel">
-                <h2>Estadísticas</h2>
-                <p id="totalEstudiantes">Total: 0</p>
-            </section>
-    
-        </main>
-    
-        <script type="module" src="js/app.js"></script>
-    
-    </body>
-    </html>
-    ```
-    
+<details open>
+<summary>Abrir <code>index.html</code> y agregar el siguiente código:</summary>
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h1>DOM Lab - Gestión de estudiantes</h1>
+
+        <section class="panel">
+
+            <h2>Registrar estudiante</h2>
+
+            <form id="formEstudiante">
+
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Nombre del estudiante"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="edad"
+                    placeholder="Edad"
+                    min="1"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="nota"
+                    placeholder="Nota"
+                    min="0"
+                    max="5"
+                    step="0.1"
+                    required
+                >
+
+                <button type="submit">Agregar estudiante</button>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Lista de estudiantes</h2>
+
+            <div class="acciones">
+                <button id="btnInsertarInicio">Insertar al inicio</button>
+                <button id="btnClonar">Clonar primera tarjeta</button>
+                <button id="btnMover">Mover primera al final</button>
+                <button id="btnEliminarReprobados">Eliminar reprobados</button>
+            </div>
+
+            <div id="listaEstudiantes" class="lista-estudiantes"></div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Estadísticas</h2>
+            <p id="totalEstudiantes">Total: 0</p>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
+```
+
+</details>
 
 ### Explicación
 
@@ -193,9 +209,12 @@ La aplicación utiliza módulos de JavaScript porque el archivo principal tiene 
 
 Reproducir el HTML y verificar que los elementos aparezcan en el navegador.
 
+</details>
+
 ---
 
-### Paso 3. Crear los estilos iniciales
+<details open>
+<summary><h3>Paso 3. Crear los estilos iniciales</h3></summary>
 
 **Archivo:** `css/styles.css`
 
@@ -299,9 +318,12 @@ button {
 
 Copiar los estilos y verificar que la página tenga una presentación básica.
 
+</details>
+
 ---
 
-### Paso 4. Crear los datos de estudiantes
+<details open>
+<summary><h3>Paso 4. Crear los datos de estudiantes</h3></summary>
 
 **Archivo:** `js/estudiantes.js`
 
@@ -347,9 +369,12 @@ Cada estudiante tiene:
 
 Reproducir el arreglo y reconocer su estructura.
 
+</details>
+
 ---
 
-### Paso 5. Crear elementos HTML desde JavaScript
+<details open>
+<summary><h3>Paso 5. Crear elementos HTML desde JavaScript</h3></summary>
 
 **Conceptos:** `createElement()`, `classList.add()`, `textContent`, `appendChild()`.
 
@@ -462,9 +487,12 @@ http://localhost:8000
 
 Deben aparecer las tres tarjetas de estudiantes.
 
+</details>
+
 ---
 
-### Paso 6. Insertar elementos en posiciones específicas
+<details open>
+<summary><h3>Paso 6. Insertar elementos en posiciones específicas</h3></summary>
 
 **Conceptos:** `insertBefore()`, `prepend()`, `append()`.
 
@@ -571,9 +599,12 @@ btnInsertarInicio.addEventListener("click", () => {
 
 Modificar la función para insertar una tarjeta al final utilizando `appendChild()`.
 
+</details>
+
 ---
 
-### Paso 7. Mover elementos dentro del DOM
+<details open>
+<summary><h3>Paso 7. Mover elementos dentro del DOM</h3></summary>
 
 **Concepto:** mover nodos existentes.
 
@@ -639,9 +670,12 @@ Presionar varias veces el botón **Mover primera al final**.
 
 Observar cómo cambia el orden de las tarjetas.
 
+</details>
+
 ---
 
-### Paso 8. Clonar elementos con cloneNode()
+<details open>
+<summary><h3>Paso 8. Clonar elementos con cloneNode()</h3></summary>
 
 **Concepto:** `cloneNode(true)`.
 
@@ -713,9 +747,12 @@ btnClonar.addEventListener("click", () => {
 
 Presionar **Clonar primera tarjeta** y comprobar que aparece una copia al final.
 
+</details>
+
 ---
 
-### Paso 9. Reemplazar y eliminar nodos
+<details open>
+<summary><h3>Paso 9. Reemplazar y eliminar nodos</h3></summary>
 
 **Conceptos:** `replaceWith()` y `remove()`.
 
@@ -774,9 +811,12 @@ document.querySelector(".tarjeta")?.remove();
 
 Observar que desaparece la primera tarjeta.
 
+</details>
+
 ---
 
-### Paso 10. Registrar estudiantes desde el formulario
+<details open>
+<summary><h3>Paso 10. Registrar estudiantes desde el formulario</h3></summary>
 
 **Conceptos:** eventos, `value`, `push()` y renderizado.
 
@@ -861,9 +901,12 @@ formulario.addEventListener("submit", (event) => {
 
 Registrar un estudiante y comprobar que aparece en la lista.
 
+</details>
+
 ---
 
-### Cierre de la sesión 1
+<details open>
+<summary><h3>Cierre de la sesión 1</h3></summary>
 
 **Tiempo:** 10 minutos.
 
@@ -877,9 +920,14 @@ El estudiante debe poder explicar y demostrar:
 - Reemplazar elementos con `replaceWith()`.
 - Eliminar elementos con `remove()`.
 
+</details>
+
+</details>
+
 ---
 
-## SESIÓN 2. Propiedades, atributos y navegación del DOM
+<details open>
+<summary><h2>SESIÓN 2. Propiedades, atributos y navegación del DOM</h2></summary>
 
 **Duración: 2 horas**
 
@@ -887,7 +935,8 @@ Objetivo: aprender a consultar y modificar propiedades, atributos, estilos y rel
 
 ---
 
-### Paso 11. Conocer las propiedades de los elementos
+<details open>
+<summary><h3>Paso 11. Conocer las propiedades de los elementos</h3></summary>
 
 **Conceptos:** `id`, `title`, `textContent`, `innerText`, `innerHTML`, `value`, `hidden`.
 
@@ -955,9 +1004,12 @@ Abrir la consola del navegador para observar los resultados.
 
 **Nota de seguridad:** no se deben insertar datos externos o ingresados por usuarios directamente mediante `innerHTML`. Para texto dinámico, es preferible utilizar `textContent`.
 
+</details>
+
 ---
 
-### Paso 12. Trabajar con href, src y dataset
+<details open>
+<summary><h3>Paso 12. Trabajar con href, src y dataset</h3></summary>
 
 **Conceptos:** atributos y datos personalizados.
 
@@ -1029,9 +1081,12 @@ elemento.dataset.nota;
 
 Reproducir la función y observar el enlace, la imagen y los datos en consola.
 
+</details>
+
 ---
 
-### Paso 13. Modificar estilos desde JavaScript
+<details open>
+<summary><h3>Paso 13. Modificar estilos desde JavaScript</h3></summary>
 
 **Conceptos:** `style` y `getComputedStyle()`.
 
@@ -1081,9 +1136,12 @@ export function demostrarEstilos() {
 
 Cambiar el color de fondo y consultar los estilos desde la consola.
 
+</details>
+
 ---
 
-### Paso 14. Insertar elementos antes, después y dentro de otros elementos
+<details open>
+<summary><h3>Paso 14. Insertar elementos antes, después y dentro de otros elementos</h3></summary>
 
 **Conceptos:** `before()`, `after()`, `prepend()`, `append()` e `insertAdjacentHTML()`.
 
@@ -1172,9 +1230,12 @@ Sus posiciones posibles son:
 
 Probar las cuatro posiciones de `insertAdjacentHTML()` con contenido fijo.
 
+</details>
+
 ---
 
-### Paso 15. Navegar entre elementos del DOM
+<details open>
+<summary><h3>Paso 15. Navegar entre elementos del DOM</h3></summary>
 
 **Conceptos:** `parentElement`, `children`, `firstElementChild`, `lastElementChild`, `nextElementSibling` y `previousElementSibling`.
 
@@ -1239,9 +1300,12 @@ Por ejemplo:
 
 Ejecutar la función y explorar los resultados en la consola.
 
+</details>
+
 ---
 
-### Paso 16. Utilizar closest() para encontrar un elemento padre
+<details open>
+<summary><h3>Paso 16. Utilizar closest() para encontrar un elemento padre</h3></summary>
 
 **Concepto:** `closest()`.
 
@@ -1285,9 +1349,12 @@ boton.closest(".tarjeta");
 
 Observar que devuelve la tarjeta completa.
 
+</details>
+
 ---
 
-### Paso 17. Recorrer y eliminar elementos sin romper la lista
+<details open>
+<summary><h3>Paso 17. Recorrer y eliminar elementos sin romper la lista</h3></summary>
 
 **Conceptos:** `querySelectorAll()`, `forEach()` y `remove()`.
 
@@ -1365,9 +1432,14 @@ Las tarjetas con nota inferior a 3 deben desaparecer.
 
 **Observación:** en este ejercicio eliminamos las tarjetas del DOM. En una aplicación real también debemos sincronizar el arreglo de datos para evitar que reaparezcan al volver a renderizar.
 
+</details>
+
+</details>
+
 ---
 
-## SESIÓN 3. Transiciones y animaciones
+<details open>
+<summary><h2>SESIÓN 3. Transiciones y animaciones</h2></summary>
 
 **Duración: 2 horas**
 
@@ -1375,7 +1447,8 @@ Objetivo: utilizar CSS y JavaScript para animar elementos HTML y controlar su mo
 
 ---
 
-### Paso 18. Crear transiciones utilizando clases CSS
+<details open>
+<summary><h3>Paso 18. Crear transiciones utilizando clases CSS</h3></summary>
 
 **Conceptos:** `classList.add()`, `classList.remove()`, `classList.toggle()` y `transition`.
 
@@ -1441,9 +1514,12 @@ tarjeta.classList.toggle("animada");
 
 **Pregunta:** ¿Por qué no se produce una transición cuando agregamos una clase que no modifica ninguna propiedad animable?
 
+</details>
+
 ---
 
-### Paso 19. Animar elementos con element.animate()
+<details open>
+<summary><h3>Paso 19. Animar elementos con element.animate()</h3></summary>
 
 **Concepto:** Web Animations API.
 
@@ -1544,9 +1620,12 @@ const animacion = tarjeta.animate(
 
 Probar después `pause()`, `play()` y `reverse()`.
 
+</details>
+
 ---
 
-### Paso 20. Utilizar requestAnimationFrame()
+<details open>
+<summary><h3>Paso 20. Utilizar requestAnimationFrame()</h3></summary>
 
 **Concepto:** ejecutar animaciones sincronizadas con el navegador.
 
@@ -1663,9 +1742,12 @@ Presionar el botón y observar cómo aumenta el ancho de la barra.
 
 **Reto:** agregar un botón para cancelar la animación utilizando `cancelAnimationFrame()`.
 
+</details>
+
 ---
 
-### Paso 21. Crear animaciones con @keyframes
+<details open>
+<summary><h3>Paso 21. Crear animaciones con @keyframes</h3></summary>
 
 **Concepto:** animaciones definidas en CSS.
 
@@ -1726,9 +1808,12 @@ tarjeta.classList.add("aparecer");
 
 Observar el efecto.
 
+</details>
+
 ---
 
-### Paso 22. Respetar prefers-reduced-motion
+<details open>
+<summary><h3>Paso 22. Respetar prefers-reduced-motion</h3></summary>
 
 **Concepto:** accesibilidad y preferencias de movimiento.
 
@@ -1796,7 +1881,10 @@ if (usuarioPrefiereMovimientoReducido()) {
 
 Reproducir el código y consultar el resultado en la consola.
 
-### 3. Ejercicio integrador final
+</details>
+
+<details open>
+<summary><h3>3. Ejercicio integrador final</h3></summary>
 
 **Tiempo:** 20 minutos.
 
@@ -1864,9 +1952,12 @@ Agregar `animarTarjeta` al import correspondiente de `animaciones.js`.
 
 **Explicación:** este evento se registra una sola vez en el contenedor. Por eso también funciona con las tarjetas que se creen o clonen posteriormente.
 
+</details>
+
 ---
 
-### 4. Evaluación del proyecto
+<details open>
+<summary><h3>4. Evaluación del proyecto</h3></summary>
 
 | Criterio | Porcentaje |
 | --- | --- |
@@ -1879,78 +1970,32 @@ Agregar `animarTarjeta` al import correspondiente de `animaciones.js`.
 
 ## Lista de verificación del estudiante
 
-- [ ]  
-    
-    Puedo crear elementos con `createElement()`.
-    
-- [ ]  
-    
-    Puedo agregar elementos con `appendChild()`.
-    
-- [ ]  
-    
-    Puedo insertar elementos con `insertBefore()`.
-    
-- [ ]  
-    
-    Puedo mover elementos existentes.
-    
-- [ ]  
-    
-    Puedo clonar elementos con `cloneNode()`.
-    
-- [ ]  
-    
-    Puedo reemplazar elementos con `replaceWith()`.
-    
-- [ ]  
-    
-    Puedo eliminar elementos con `remove()`.
-    
-- [ ]  
-    
-    Puedo consultar propiedades y atributos.
-    
-- [ ]  
-    
-    Puedo utilizar `dataset`.
-    
-- [ ]  
-    
-    Puedo navegar por los elementos del DOM.
-    
-- [ ]  
-    
-    Puedo utilizar `closest()`.
-    
-- [ ]  
-    
-    Puedo recorrer una colección de elementos.
-    
-- [ ]  
-    
-    Puedo aplicar transiciones con CSS.
-    
-- [ ]  
-    
-    Puedo utilizar `element.animate()`.
-    
-- [ ]  
-    
-    Puedo utilizar `requestAnimationFrame()`.
-    
-- [ ]  
-    
-    Puedo crear animaciones con `@keyframes`.
-    
-- [ ]  
-    
-    Puedo respetar `prefers-reduced-motion`.
-    
+- [ ] Puedo crear elementos con `createElement()`.
+- [ ] Puedo agregar elementos con `appendChild()`.
+- [ ] Puedo insertar elementos con `insertBefore()`.
+- [ ] Puedo mover elementos existentes.
+- [ ] Puedo clonar elementos con `cloneNode()`.
+- [ ] Puedo reemplazar elementos con `replaceWith()`.
+- [ ] Puedo eliminar elementos con `remove()`.
+- [ ] Puedo consultar propiedades y atributos.
+- [ ] Puedo utilizar `dataset`.
+- [ ] Puedo navegar por los elementos del DOM.
+- [ ] Puedo utilizar `closest()`.
+- [ ] Puedo recorrer una colección de elementos.
+- [ ] Puedo aplicar transiciones con CSS.
+- [ ] Puedo utilizar `element.animate()`.
+- [ ] Puedo utilizar `requestAnimationFrame()`.
+- [ ] Puedo crear animaciones con `@keyframes`.
+- [ ] Puedo respetar `prefers-reduced-motion`.
+
+</details>
+
+</details>
 
 ---
 
-## 6. Correspondencia con los temas del DOM avanzado
+<details open>
+<summary><h2>6. Correspondencia con los temas del DOM avanzado</h2></summary>
 
 | Tema original | Paso de la guía |
 | --- | --- |
@@ -1973,3 +2018,5 @@ Agregar `animarTarjeta` al import correspondiente de `animaciones.js`.
 | Ejercicio integrador | Sección 3 |
 
 **Resultado esperado:** al terminar las tres sesiones, el estudiante habrá construido una aplicación funcional y habrá utilizado los principales métodos y propiedades del DOM dentro de un mismo proyecto.
+
+</details>
