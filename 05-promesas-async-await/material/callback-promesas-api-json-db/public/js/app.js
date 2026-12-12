@@ -135,7 +135,11 @@ async function demoAsyncAwait(usuarioId = "1", P = "panel-async") {
   } finally {
     log(P, "Fin (código lineal con await)", "fin");
   }
+  //log(P, "Esta línea se imprime antes de la respuesta (no bloqueante)", "aviso");
 }
+
+
+
 
 // Bonus: peticiones en PARALELO con Promise.all + await
 async function demoParalelo() {
